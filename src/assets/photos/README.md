@@ -224,6 +224,7 @@ Retours du 2026-11-29, suite (photos envoyées par Zobel, originaux dans `Elemen
 | Crevettes, Crabe | vraies photos à la place des illustrations générées (supprimées), sans l'étiquette « Photo illustrative » | `crevettes.jpg`, `crabe.jpg` |
 | Village Mayi | + le monument et le phare | `village-mayi-3.jpg`, `village-mayi-4.jpg` |
 | Séance photo | photo de plage remplacée par sa version haute définition (1920 × 2560) | `seance-photo-5.jpg` |
+| Quad, Formule Aventure | jeune femme sur le quad noir remplacée par sa version haute définition (1920 × 2560) | `quad-6.jpg` |
 
 **Moins de répétitions** (remarque de Zobel, 2026-11-29) : une photo principale ne reprend plus celle d'une autre fiche quand une photo inutilisée de Franck convient. Les nouvelles viennent de `Elements/tri-par-activite/` (sources dans `sources.json`).
 
