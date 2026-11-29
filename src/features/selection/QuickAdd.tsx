@@ -1,11 +1,11 @@
 /** Ajout en un geste depuis une carte (FR-002) : valeurs par défaut, sans option. */
-import { useStore } from '@nanostores/preact';
 import { t } from '../../i18n/t.ts';
 import type { Locale } from '../../i18n/types.ts';
 import { useAddedFlash } from './feedback.tsx';
+import { useEarlyClick, useMounted, useSelection } from './hydration.tsx';
 import type { IslandService } from './islandCatalog.ts';
 import { defaultLine, isDuplicable } from './selection.ts';
-import { $selection, add } from './store.ts';
+import { add } from './store.ts';
 
 type Props = {
   service: IslandService;
@@ -16,7 +16,8 @@ type Props = {
 };
 
 export default function QuickAdd({ service, locale, title, wide = false }: Props) {
-  const selection = useStore($selection);
+  const mounted = useMounted();
+  const selection = useSelection(mounted);
   const [flashing, notify] = useAddedFlash();
   const serviceId = service.id;
   // Les personnes partent du nombre de voyageurs du séjour (010).
@@ -24,13 +25,14 @@ export default function QuickAdd({ service, locale, title, wide = false }: Props
   const blocked =
     selection.items.some((item) => item.serviceId === serviceId) &&
     !isDuplicable(service, line.tierId);
+  const early = useEarlyClick(mounted, () => notify(add(line)));
   return (
     <button
+      {...early}
       type="button"
       class={`press bg-brand text-brand-contrast ${flashing ? '' : 'disabled:bg-fg-muted'} inline-flex min-h-11 items-center justify-center rounded-md px-3 text-sm font-semibold ${wide ? 'w-full' : ''}`}
       disabled={blocked}
       aria-label={`${blocked && !flashing ? t(locale, 'stay.alreadyThere') : t(locale, 'stay.add')} : ${title}`}
-      onClick={() => notify(add(line))}
       data-testid="quick-add"
       data-guide="add"
     >

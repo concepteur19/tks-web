@@ -190,6 +190,12 @@ input[type='number']::-webkit-outer-spin-button {
   }
 }
 
+/* Bouton d'ajout touché avant que son îlot soit prêt : le clic est noté, puis rejoué (hydration.tsx) */
+[data-early-click][data-pending] {
+  cursor: progress;
+  filter: saturate(0.6);
+}
+
 /* Retours d'état : compteur, chiffres des sélecteurs, notifications, bulle du tuto, cible */
 @media (prefers-reduced-motion: no-preference) {
   [data-bump] {

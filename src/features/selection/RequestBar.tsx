@@ -11,9 +11,10 @@ import { buildWhatsAppUrl } from '../../lib/whatsapp.ts';
 import { buildSelectionMessage } from '../whatsapp/buildSelectionMessage.ts';
 import { $draft } from './draft.ts';
 import { useAddedFlash } from './feedback.tsx';
+import { useEarlyClick, useMounted, useSelection } from './hydration.tsx';
 import { catalogMap, type IslandService } from './islandCatalog.ts';
 import { defaultLine, isDuplicable } from './selection.ts';
-import { $selection, add } from './store.ts';
+import { add } from './store.ts';
 
 type Props = {
   service: IslandService;
@@ -37,18 +38,20 @@ export default function RequestBar({
   const [flashing, notify] = useAddedFlash();
   const serviceId = service.id;
   const stored = useStore($draft);
-  const selection = useStore($selection);
-  // Rendu serveur et premier rendu : la ligne par défaut, sans attendre l'atome.
+  const mounted = useMounted();
+  const selection = useSelection(mounted);
+  // Premier rendu : la ligne par défaut du serveur (hydration.tsx), puis la configuration partagée.
   const draft =
-    stored?.serviceId === serviceId
+    mounted && stored?.serviceId === serviceId
       ? stored
-      : defaultLine(service, $selection.get().stay.travelers);
+      : defaultLine(service, selection.stay.travelers);
   const catalog = catalogMap([service, ...options]);
 
   const estimate = computeEstimate({ items: [draft] }, catalog);
   const line = estimate.lines[0];
   const inSelection = selection.items.some((item) => item.serviceId === serviceId);
   const blocked = inSelection && !isDuplicable(service, draft.tierId);
+  const early = useEarlyClick(mounted, () => notify(add(draft)));
   const href = buildWhatsAppUrl(
     whatsappNumber,
     buildSelectionMessage({ estimate, intent: 'single', locale, url: pageUrl }),
@@ -73,10 +76,10 @@ export default function RequestBar({
   const actions = (
     <div class={variant === 'bar' ? 'flex flex-col items-center' : 'flex flex-col gap-2'}>
       <button
+        {...early}
         type="button"
         class={`press bg-brand text-brand-contrast ${flashing ? '' : 'disabled:bg-fg-muted'} inline-flex min-h-11 items-center justify-center rounded-md px-5 text-sm font-semibold`}
         disabled={blocked}
-        onClick={() => notify(add(draft))}
         data-testid="add-to-stay"
         data-guide="add"
       >

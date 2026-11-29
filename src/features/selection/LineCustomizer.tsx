@@ -8,18 +8,23 @@ import { localize, t } from '../../i18n/t.ts';
 import type { Locale } from '../../i18n/types.ts';
 import type { QuantityDimension } from '../../content/schemas.ts';
 import { useAddedFlash } from './feedback.tsx';
+import { useEarlyClick, useMounted, useSelection } from './hydration.tsx';
 import type { IslandService } from './islandCatalog.ts';
 import QuantityStepper from './QuantityStepper.tsx';
 import { defaultLine, quantityRuleOf } from './selection.ts';
-import { $selection, add } from './store.ts';
+import { add } from './store.ts';
 
 type Props = { service: IslandService; locale: Locale; title: string; buttonLabel: string };
 
 export default function LineCustomizer({ service, locale, title, buttonLabel }: Props) {
-  const line = defaultLine(service, $selection.get().stay.travelers);
+  const mounted = useMounted();
+  // Départ : voyageurs du séjour, appliqués après la reprise du HTML du serveur (hydration.tsx).
+  const line = defaultLine(service, useSelection(mounted).stay.travelers);
   const { dimensions } = quantityRuleOf(service, line.tierId);
-  const [quantities, setQuantities] = useState(line.quantities);
+  const [chosen, setQuantities] = useState<number[] | null>(null);
+  const quantities = chosen ?? line.quantities;
   const [flashing, notify] = useAddedFlash();
+  const early = useEarlyClick(mounted, () => notify(add({ ...line, quantities })));
   const labelOf = (dimension: QuantityDimension) =>
     dimension.kind === 'units'
       ? t(locale, 'detail.dimension.units', { label: localize(dimension.label, locale) })
@@ -42,11 +47,11 @@ export default function LineCustomizer({ service, locale, title, buttonLabel }: 
         </div>
       ))}
       <button
+        {...early}
         type="button"
         class="press bg-brand text-brand-contrast inline-flex min-h-11 items-center justify-center rounded-md px-4 text-sm font-semibold"
         aria-label={`${buttonLabel} : ${title}`}
         data-guide="add"
-        onClick={() => notify(add({ ...line, quantities }))}
       >
         {flashing ? t(locale, 'stay.added') : buttonLabel}
       </button>
