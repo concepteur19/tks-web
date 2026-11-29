@@ -215,7 +215,7 @@ En attente : la photo du phare et du monument pour le Village Mayi, et une photo
 
 Retours du 2026-11-29 : la photo principale du jet-ski devient les deux passagères sur le jet-ski bleu en action (`jet-ski-4.jpg`, déjà dans la galerie), choix de Zobel.
 
-Retours du 2026-11-29, suite : nouvelle photo de la Formule Premium, deux voyageuses en gilet de sauvetage à bord d'un bateau (`experiences/formule-premium.jpg`, envoyée par Zobel), à la place du bateau de pêche au gros. Cadrée sur les visages pour la carte (`focus` 50 % 45 %). L'ancienne photo reste utilisée par le bateau de croisière. Village Bagyeli : le visiteur accroupi auprès d'une habitante (`campement-bagyeli-3.jpg`, déjà dans la galerie) passe en photo principale, cadrée sur les visages (`focus` 50 % 35 %).
+Retours du 2026-11-29, suite : nouvelle photo de la Formule Premium, deux voyageuses en gilet de sauvetage à bord d'un bateau (`experiences/formule-premium.jpg`, envoyée par Zobel), à la place du bateau de pêche au gros. Cadrée sur les visages pour la carte (`focus` 50 % 45 %). L'ancienne photo reste utilisée par le bateau de croisière. Village Bagyeli : le visiteur accroupi auprès d'une habitante (`campement-bagyeli-3.jpg`, déjà dans la galerie) passe en photo principale, cadrée sur les visages (`focus` 50 % 35 %). Débarcadère de Mboa-Manga : + 3 photos envoyées par Zobel (`-2` pirogues dans l'anse, `-3` pêcheurs devant les hangars, `-4` étal du marché au poisson), après la photo principale, inchangée.
 
 ## Véhicules TKS® (feature 006)
 
