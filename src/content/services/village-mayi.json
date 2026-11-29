@@ -34,6 +34,13 @@
         "fr": "Le monument du village Mayi, une flèche turquoise sous le ciel bleu",
         "en": "The Mayi village monument, a turquoise spire under a blue sky"
       }
+    },
+    {
+      "src": "../../assets/photos/experiences/village-mayi-4.jpg",
+      "alt": {
+        "fr": "Le phare blanc et rouge du village Mayi, entre les cocotiers",
+        "en": "The white and red Mayi village lighthouse among the coconut palms"
+      }
     }
   ],
   "pricing": {
