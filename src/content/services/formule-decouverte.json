@@ -5,12 +5,12 @@
   },
   "section": "formule",
   "shortDescription": {
-    "fr": "Les chutes, la pirogue, le village Bagyeli et le musée, avec un guide",
-    "en": "The falls, a canoe trip, Bagyeli village and the museum, with a guide"
+    "fr": "Les chutes, la pirogue, le village Bagyeli, le musée et le quad, avec un guide",
+    "en": "The falls, a canoe trip, Bagyeli village, the museum and a quad ride, with a guide"
   },
   "description": {
-    "fr": "Les chutes, la pirogue, le village Bagyeli et le musée, avec un guide. Une formule à prix fixe pour 2 personnes, ajustable avec nous.",
-    "en": "The falls, a canoe trip, Bagyeli village and the museum, with a guide. A fixed-price package for 2 people, which we can adjust with you."
+    "fr": "Les chutes, la pirogue, le village Bagyeli, le musée et le quad, avec un guide. Une formule à prix fixe pour 2 personnes, ajustable avec nous.",
+    "en": "The falls, a canoe trip, Bagyeli village, the museum and a quad ride, with a guide. A fixed-price package for 2 people, which we can adjust with you."
   },
   "images": [
     {
@@ -34,6 +34,7 @@
     "excursion-en-pirogue",
     "campement-bagyeli",
     "musee-batanga",
+    "quad",
     "guide-touristique"
   ],
   "order": 10

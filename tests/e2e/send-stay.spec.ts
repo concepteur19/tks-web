@@ -3,9 +3,9 @@ import { experiencePaths } from './delivered.ts';
 import { decodedMessage, seedSelection, storedSelection, visible, waitForIslands } from './stay.ts';
 
 const ITEMS = [
-  { serviceId: 'excursion-en-pirogue', quantities: [6], optionIds: ['guide-touristique'] },
-  { serviceId: 'chutes-de-la-lobe', quantities: [2] },
-  { serviceId: 'village-ebodje' },
+  { serviceId: 'excursion-en-pirogue', quantities: [6] },
+  { serviceId: 'chutes-de-la-lobe', tierId: 'chaloupe', quantities: [2] },
+  { serviceId: 'pique-nique-en-bord-de-mer' },
 ];
 const STAY = { dates: 'du 12 au 15 décembre', travelers: 4 };
 
@@ -15,12 +15,11 @@ const EXPECTED = {
     'Dates : du 12 au 15 décembre',
     'Voyageurs : 4',
     '',
-    '• Excursion en pirogue — 6 personnes : 40 000 FCFA',
-    '  + Guide touristique : 5 000 FCFA',
-    '• Chutes de la Lobé — 2 personnes : 10 000 FCFA',
-    '• Village Ebodjé et tortues marines — 2 personnes : sur devis',
+    '• Excursion en pirogue — 6 personnes : 35 000 FCFA',
+    '• Chutes de la Lobé — tarif Chaloupe × 2 personnes : 20 000 FCFA',
+    '• Pique-nique en bord de mer — 2 personnes : sur devis',
     '',
-    'Total indicatif : 50 000 FCFA (+ 1 prestation sur devis)',
+    'Total indicatif : 55 000 FCFA (+ 1 prestation sur devis)',
     '',
     'Merci, à bientôt !',
   ],
@@ -29,12 +28,11 @@ const EXPECTED = {
     'Dates: du 12 au 15 décembre',
     'Travellers: 4',
     '',
-    '• Dugout canoe trip — 6 people: 40,000 FCFA',
-    '  + Tour guide: 5,000 FCFA',
-    '• Lobé Falls — 2 people: 10,000 FCFA',
-    '• Ebodjé village and sea turtles — 2 people: on request',
+    '• Dugout canoe trip — 6 people: 35,000 FCFA',
+    '• Lobé Falls — Motor launch rate × 2 people: 20,000 FCFA',
+    '• Beach picnic — 2 people: on request',
     '',
-    'Indicative total: 50,000 FCFA (+ 1 service on request)',
+    'Indicative total: 55,000 FCFA (+ 1 service on request)',
     '',
     'Thank you, see you soon!',
   ],
@@ -83,11 +81,9 @@ test('« Demander ce service » reprend la configuration sans toucher à la sél
     .filter({ visible: true })
     .getByRole('button', { name: 'Augmenter : Nombre de personnes' });
   for (let i = 0; i < 4; i += 1) await more.click();
-  await page.getByRole('checkbox', { name: /^Guide touristique/ }).check();
   const message = normalize(
     decodedMessage(await visible(page, 'request-service').getAttribute('href')),
   );
-  expect(message).toContain('• Excursion en pirogue — 6 personnes : 40 000 FCFA');
-  expect(message).toContain('+ Guide touristique : 5 000 FCFA');
+  expect(message).toContain('• Excursion en pirogue — 6 personnes : 35 000 FCFA');
   expect((await storedSelection(page))?.items ?? []).toEqual([]);
 });

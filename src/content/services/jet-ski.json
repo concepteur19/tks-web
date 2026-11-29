@@ -10,8 +10,8 @@
     "en": "Get your adrenaline fix"
   },
   "description": {
-    "fr": "Le vent sur le visage, les éclaboussures et l’immensité de l’océan devant vous… Le jet-ski est l’expérience idéale pour celles et ceux qui aiment les sensations fortes. Profitez d’un moment intense sur l’eau et découvrez la côte sous un autre angle.",
-    "en": "Wind in your face, the spray, and the vast ocean ahead… Jet skiing is the perfect experience for thrill-seekers. Enjoy an intense moment on the water and see the coast from a new angle."
+    "fr": "Vivez une expérience nautique riche en sensations en prenant les commandes d’un jet-ski et profitez des plaisirs de la navigation sur les eaux de Kribi.",
+    "en": "Enjoy a thrilling water experience at the controls of a jet ski and the pleasure of riding the waters of Kribi."
   },
   "images": [
     {
@@ -50,11 +50,6 @@
       }
     }
   ],
-  "pricing": {
-    "kind": "fixed",
-    "amount": 10000,
-    "unit": "per_session"
-  },
   "quantity": {
     "dimensions": [
       {
@@ -78,8 +73,20 @@
   "conditions": {
     "included": [
       {
-        "fr": "Jet-ski et consignes de sécurité",
-        "en": "Jet ski and safety briefing"
+        "fr": "Mise à disposition du jet-ski",
+        "en": "Jet ski provided"
+      },
+      {
+        "fr": "Encadrement par un moniteur",
+        "en": "Supervised by an instructor"
+      },
+      {
+        "fr": "Gilet de sauvetage et équipement de sécurité",
+        "en": "Life jacket and safety equipment"
+      },
+      {
+        "fr": "Briefing de sécurité avant le départ",
+        "en": "Safety briefing before setting off"
       }
     ],
     "excluded": [
@@ -98,5 +105,79 @@
         "en": "Rides depend on permitted conditions and the weather"
       }
     ]
-  }
+  },
+  "tiers": [
+    {
+      "id": "session",
+      "label": {
+        "fr": "Session",
+        "en": "Session"
+      },
+      "pricing": {
+        "kind": "fixed",
+        "amount": 10000,
+        "unit": "per_session"
+      }
+    },
+    {
+      "id": "30-minutes",
+      "label": {
+        "fr": "30 minutes",
+        "en": "30 minutes"
+      },
+      "pricing": {
+        "kind": "fixed",
+        "amount": 60000,
+        "unit": "per_equipment"
+      },
+      "quantity": {
+        "dimensions": [
+          {
+            "kind": "units",
+            "label": {
+              "fr": "jet-skis",
+              "en": "jet skis"
+            },
+            "labelOne": {
+              "fr": "jet-ski",
+              "en": "jet ski"
+            },
+            "min": 1,
+            "max": 10,
+            "default": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "60-minutes",
+      "label": {
+        "fr": "60 minutes",
+        "en": "60 minutes"
+      },
+      "pricing": {
+        "kind": "fixed",
+        "amount": 100000,
+        "unit": "per_equipment"
+      },
+      "quantity": {
+        "dimensions": [
+          {
+            "kind": "units",
+            "label": {
+              "fr": "jet-skis",
+              "en": "jet skis"
+            },
+            "labelOne": {
+              "fr": "jet-ski",
+              "en": "jet ski"
+            },
+            "min": 1,
+            "max": 10,
+            "default": 1
+          }
+        ]
+      }
+    }
+  ]
 }

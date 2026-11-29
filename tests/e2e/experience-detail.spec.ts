@@ -23,13 +23,8 @@ test.describe('fiche de l’excursion en pirogue', () => {
     expect(price).toContain('Jusqu’à 8 personnes'.replace('’', "'"));
     await expect(page.getByRole('heading', { name: 'Ce qui est inclus' })).toBeVisible();
     await expect(page.getByRole('heading', { name: "Ce qui n'est pas inclus" })).toBeVisible();
-    const options = plain(
-      await page.getByTestId('options').filter({ visible: true }).textContent(),
-    );
-    for (const name of ['Guide touristique', 'Maître-nageur']) expect(options).toContain(name);
-    await expect(
-      page.getByTestId('options').filter({ visible: true }).locator('input[type="checkbox"]'),
-    ).toHaveCount(2);
+    // Plus de carte « Complétez votre expérience » (retours de novembre 2026).
+    await expect(page.getByTestId('options')).toHaveCount(0);
     await expect(page.getByRole('heading', { name: 'Vous aimerez aussi' })).toBeVisible();
   });
 
@@ -47,25 +42,31 @@ test.describe('fiche de l’excursion en pirogue', () => {
     await expect(gallery.locator('a[href="#photo-2"]')).toHaveCount(1);
   });
 
-  test('propose l’ajout au séjour et une case par option (feature 004)', async ({ page }) => {
+  test('propose l’ajout au séjour, sans option (retours de novembre 2026)', async ({ page }) => {
     await page.goto('/experiences/excursion-en-pirogue');
     await expect(page.getByTestId('add-to-stay').first()).toBeAttached();
-    await expect(
-      page.getByTestId('options').filter({ visible: true }).locator('input[type="checkbox"]'),
-    ).toHaveCount(2);
+    await expect(page.locator('input[type="checkbox"]')).toHaveCount(0);
   });
 });
 
-test('fiche du Village Bagyeli : à partir de, minimum 2 personnes, tarif dégressif', async ({
-  page,
-}) => {
+test('fiche du Village Bagyeli : individuel, couple ou groupe sur devis', async ({ page }) => {
   await page.goto('/experiences/campement-bagyeli');
   const price = plain(
     await page.getByTestId('price-block').filter({ visible: true }).textContent(),
   );
-  expect(price).toContain('À partir de 15 000 FCFA');
-  expect(price).toContain('Minimum 2 personnes');
-  expect(price).toContain('Tarif dégressif');
+  expect(price).toContain('Individuel 10 000 FCFA / personne');
+  expect(price).toContain('Couple 25 000 FCFA / 2 personnes');
+  expect(price).toContain('Groupe Sur devis');
+  expect(price).not.toContain('Tarif dégressif');
+});
+
+test('fiche des chutes : pirogue ou chaloupe, au choix', async ({ page }) => {
+  await page.goto('/experiences/chutes-de-la-lobe');
+  const price = plain(
+    await page.getByTestId('price-block').filter({ visible: true }).textContent(),
+  );
+  expect(price).toContain('Pirogue 5 000 FCFA / personne');
+  expect(price).toContain('Chaloupe 10 000 FCFA / personne');
 });
 
 test('fiche des chutes : ni minimum ni mention dégressive', async ({ page }) => {

@@ -7,7 +7,8 @@ const cards = (page: Page) => page.getByTestId('experience-card');
 test('chaque univers publie les prestations du cahier', async ({ page }) => {
   for (const [path, count] of [
     ['/experiences/visites', 9],
-    ['/experiences/activites', 13],
+    // 14 depuis les jeux de plage (retours de novembre 2026).
+    ['/experiences/activites', 14],
     // 11 plats depuis l'Ebanjea (010).
     ['/experiences/specialites-culinaires', 11],
   ] as const) {
@@ -60,12 +61,12 @@ test('le bateau de croisière montre une vraie photo, sans étiquette (2026-10-2
   ).toHaveCount(0);
 });
 
-test('la pirogue propose le guide et le maître-nageur, plus le musée', async ({ page }) => {
-  await page.goto('/experiences/excursion-en-pirogue');
-  const options = page.getByTestId('options').filter({ visible: true });
-  await expect(options).toContainText('Guide touristique');
-  await expect(options).toContainText('Maître-nageur');
-  await expect(options).not.toContainText('Musée');
+test('plus aucune fiche ne propose d’options (retours de novembre 2026)', async ({ page }) => {
+  for (const slug of ['excursion-en-pirogue', 'chutes-de-la-lobe']) {
+    await page.goto(`/experiences/${slug}`);
+    await expect(page.getByTestId('options'), slug).toHaveCount(0);
+    await expect(page.getByText('Complétez votre expérience'), slug).toHaveCount(0);
+  }
 });
 
 test('aucune fiche n’affiche une rubrique réduite à « à confirmer »', async ({ page }) => {
@@ -87,9 +88,19 @@ test.describe('Mon séjour', () => {
     await expect(page.getByTestId('stay-line')).toContainText('Sur devis');
   });
 
-  test('bateau de croisière, 2 heures : 300 000 FCFA', async ({ page }) => {
+  test('bateau de croisière privatisé, 2 heures : 300 000 FCFA', async ({ page }) => {
+    // Ligne enregistrée avant le tarif par personne : elle reste au bateau privatisé.
     await seedSelection(page, [{ serviceId: 'croisiere-en-haute-mer', quantities: [2] }]);
     expect(plain(await page.getByTestId('stay-line').textContent())).toContain('300 000 FCFA');
+  });
+
+  test('bateau de croisière par personne, 3 personnes 2 heures : 150 000 FCFA', async ({
+    page,
+  }) => {
+    await seedSelection(page, [
+      { serviceId: 'croisiere-en-haute-mer', tierId: 'par-personne', quantities: [3, 2] },
+    ]);
+    expect(plain(await page.getByTestId('stay-line').textContent())).toContain('150 000 FCFA');
   });
 
   test('un séjour qui mélange les trois univers', async ({ page }) => {

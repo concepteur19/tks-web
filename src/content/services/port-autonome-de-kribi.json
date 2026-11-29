@@ -58,7 +58,9 @@
     }
   ],
   "pricing": {
-    "kind": "quote"
+    "kind": "fixed",
+    "amount": 15000,
+    "unit": "per_person"
   },
   "quantity": {
     "dimensions": [

@@ -22,7 +22,9 @@
     }
   ],
   "pricing": {
-    "kind": "quote"
+    "kind": "from",
+    "amount": 65000,
+    "unit": "per_person"
   },
   "quantity": {
     "dimensions": [

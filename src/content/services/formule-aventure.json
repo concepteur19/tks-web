@@ -5,12 +5,12 @@
   },
   "section": "formule",
   "shortDescription": {
-    "fr": "Les chutes, la pirogue, le quad, le jet-ski ou le kayak au choix, et le cheval",
-    "en": "The falls, a canoe trip, quad, your choice of jet ski or kayak, and horse riding"
+    "fr": "Les chutes, la pirogue, le quad, le jet-ski ou le kayak au choix, le cheval et le jacuzzi naturel",
+    "en": "The falls, a canoe trip, quad, your choice of jet ski or kayak, horse riding and the natural jacuzzi"
   },
   "description": {
-    "fr": "Les chutes, la pirogue, le quad, le jet-ski ou le kayak au choix, et le cheval. Une formule à prix fixe pour 2 personnes, ajustable avec nous.",
-    "en": "The falls, a canoe trip, quad, your choice of jet ski or kayak, and horse riding. A fixed-price package for 2 people, which we can adjust with you."
+    "fr": "Les chutes, la pirogue, le quad, le jet-ski ou le kayak au choix, le cheval et le jacuzzi naturel. Une formule à prix fixe pour 2 personnes, ajustable avec nous.",
+    "en": "The falls, a canoe trip, quad, your choice of jet ski or kayak, horse riding and the natural jacuzzi. A fixed-price package for 2 people, which we can adjust with you."
   },
   "images": [
     {
@@ -23,7 +23,7 @@
   ],
   "pricing": {
     "kind": "fixed",
-    "amount": 80000,
+    "amount": 60000,
     "unit": "per_couple"
   },
   "quantity": {
@@ -34,7 +34,8 @@
     "excursion-en-pirogue",
     "quad",
     ["jet-ski", "kayak"],
-    "balade-a-cheval"
+    "balade-a-cheval",
+    "jacuzzi-naturel"
   ],
   "order": 30
 }

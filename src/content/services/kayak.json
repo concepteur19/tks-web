@@ -10,8 +10,8 @@
     "en": "Explore along the water"
   },
   "description": {
-    "fr": "Prenez votre pagaie, avancez à votre rythme et laissez-vous séduire par la tranquillité de l’eau. Le kayak vous invite à profiter de la nature autrement, dans une ambiance apaisante.",
-    "en": "Pick up your paddle, go at your own pace and let the calm of the water win you over. Kayaking invites you to enjoy nature differently, in a soothing atmosphere."
+    "fr": "Profitez d’une activité nautique accessible et relaxante en explorant les eaux de Kribi en kayak, à votre rythme.",
+    "en": "Enjoy an accessible, relaxing water activity exploring the waters of Kribi by kayak, at your own pace."
   },
   "images": [
     {
@@ -41,8 +41,24 @@
   "conditions": {
     "included": [
       {
-        "fr": "Kayak et équipement fourni",
-        "en": "Kayak and equipment provided"
+        "fr": "Mise à disposition du kayak",
+        "en": "Kayak provided"
+      },
+      {
+        "fr": "Pagaie",
+        "en": "Paddle"
+      },
+      {
+        "fr": "Gilet de sauvetage",
+        "en": "Life jacket"
+      },
+      {
+        "fr": "Supervision par un moniteur",
+        "en": "Supervised by an instructor"
+      },
+      {
+        "fr": "Briefing de sécurité",
+        "en": "Safety briefing"
       }
     ],
     "excluded": [

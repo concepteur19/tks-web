@@ -59,7 +59,7 @@ test('chaque fiche a son image de partage et ses données structurées TouristTr
   for (const [slug, hasOffer] of [
     ['excursion-en-pirogue', true],
     ['jet-ski', true],
-    ['village-ebodje', false],
+    ['pique-nique-en-bord-de-mer', false],
   ] as const) {
     await page.goto(`/experiences/${slug}`);
     const data = JSON.parse(

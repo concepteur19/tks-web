@@ -12,6 +12,7 @@ import {
   updateLine,
   type SelectedLine,
 } from '../../src/features/selection/selection.ts';
+import type { IslandService } from '../../src/features/selection/islandCatalog.ts';
 import { CATALOG, NOW } from '../fixtures/catalog.ts';
 
 const service = (id: string) => CATALOG.get(id)!;
@@ -373,6 +374,37 @@ describe('relecture du stockage', () => {
     expect(parseSelection(raw, CATALOG, NOW).selection.items).toEqual([
       line('campement-bagyeli', [3], { tierId: 'individuel' }),
     ]);
+  });
+
+  it('donne à une ligne enregistrée sans tarif celui qui garde ses quantités', () => {
+    const hours = { kind: 'hours', min: 1, max: 8, default: 1 } as const;
+    const persons = { kind: 'persons', min: 1, max: 20, default: 2 } as const;
+    const cruise: IslandService = {
+      id: 'croisiere',
+      title: { fr: 'Croisière', en: 'Cruise' },
+      tiers: [
+        {
+          id: 'par-personne',
+          label: { fr: 'Par personne', en: 'Per person' },
+          pricing: { kind: 'fixed', amount: 25000, unit: 'per_person' },
+          quantity: { dimensions: [persons, hours] },
+        },
+        {
+          id: 'privatise',
+          label: { fr: 'Privatisé', en: 'Private' },
+          pricing: { kind: 'fixed', amount: 150000, unit: 'per_hour' },
+        },
+      ],
+      quantity: { dimensions: [hours] },
+      isOption: false,
+      href: { fr: '/experiences/croisiere', en: '/en/experiences/croisiere' },
+    };
+    const catalog = new Map([...CATALOG, [cruise.id, cruise]]);
+    const raw = stored({ items: [line('croisiere', [2]), line('campement-bagyeli', [3])] });
+    const { selection, purged } = parseSelection(raw, catalog, NOW);
+    expect(selection.items).toEqual([line('croisiere', [2], { tierId: 'privatise' })]);
+    // Aucun tarif du campement ne reprend la règle de la prestation : la ligne est retirée.
+    expect(purged).toEqual(['campement-bagyeli']);
   });
 
   it('relit les sessions enregistrées, bornées (US6)', () => {

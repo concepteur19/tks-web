@@ -10,8 +10,8 @@
     "en": "Live the moment"
   },
   "description": {
-    "fr": "Imaginez un espace aménagé près de l’océan, un repas partagé, le bruit des vagues et le ciel qui change de couleurs. Pour une escapade romantique ou une aventure entre proches, composez une expérience en plein air qui vous ressemble, entre simplicité, détente et évasion.",
-    "en": "Picture a spot set up by the ocean, a shared meal, the sound of the waves and the sky changing colour. For a romantic getaway or an outing with loved ones, create an open-air experience that suits you, simple, relaxing and a world away."
+    "fr": "Profitez d’un moment de détente et de convivialité dans un cadre naturel, les pieds dans le sable et face à l’océan.",
+    "en": "Enjoy a relaxed, friendly moment in a natural setting, feet in the sand and facing the ocean."
   },
   "images": [
     {
@@ -47,11 +47,27 @@
   "conditions": {
     "included": [
       {
-        "fr": "Organisation sur mesure",
-        "en": "Tailor-made organisation"
+        "fr": "Installation de l’espace pique-nique",
+        "en": "Picnic area set-up"
+      },
+      {
+        "fr": "Mise à disposition du mobilier et des accessoires",
+        "en": "Furniture and accessories provided"
+      },
+      {
+        "fr": "Aménagement et décoration de l’espace",
+        "en": "Layout and decoration of the area"
+      },
+      {
+        "fr": "Préparation du cadre d’accueil",
+        "en": "Welcome setting prepared"
       }
     ],
     "notes": [
+      {
+        "fr": "Repas, boissons et composition du panier selon la formule choisie",
+        "en": "Meal, drinks and basket contents depend on the package chosen"
+      },
       {
         "fr": "Tarif selon le nombre de personnes, le matériel, le menu et la durée",
         "en": "Price depends on the number of people, equipment, menu and duration"
