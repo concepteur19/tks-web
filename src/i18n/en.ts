@@ -122,7 +122,7 @@ export const en = {
   'packages.lobe.title': 'Lobé Falls packs',
   'packages.lobe.intro':
     'A guided visit of the Lobé Falls by dugout canoe, combined with the activities of your choice: four families of packs to enjoy the site at your own pace.',
-  'packages.lobe.prices': 'Prices per person. Packs without a price shown are on request.',
+  'packages.lobe.prices': 'Prices per person.',
   'packages.family.escapades.title': 'Kibreeze Escapades',
   'packages.family.escapades.intro':
     'The falls by canoe, then a horse ride, a quad ride or both: the essentials of the site in one simple, refreshing outing.',

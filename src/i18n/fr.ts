@@ -123,7 +123,7 @@ export const fr = {
   'packages.lobe.title': 'Packs Chutes de la Lobé',
   'packages.lobe.intro':
     'La visite guidée des chutes de la Lobé en pirogue, associée aux activités de votre choix : quatre familles de packs pour vivre le site à votre rythme.',
-  'packages.lobe.prices': 'Tarifs par personne. Les packs sans tarif affiché sont sur devis.',
+  'packages.lobe.prices': 'Tarifs par personne.',
   'packages.family.escapades.title': 'Kibreeze Escapades',
   'packages.family.escapades.intro':
     'Les chutes en pirogue, puis une balade à cheval, un tour en quad, ou les deux : l’essentiel du site dans une sortie simple et dépaysante.',
