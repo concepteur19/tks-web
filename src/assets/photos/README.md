@@ -213,6 +213,8 @@ Supprimées car plus utilisées : `experiences/quad.jpg`, `experiences/jacuzzi-n
 
 En attente : la photo du phare et du monument pour le Village Mayi, et une photo de balade à cheval.
 
+Retours du 2026-11-29 : la photo principale du jet-ski devient les deux passagères sur le jet-ski bleu en action (`jet-ski-4.jpg`, déjà dans la galerie), choix de Zobel.
+
 ## Véhicules TKS® (feature 006)
 
 Photos des cinq véhicules envoyées par Franck le 2026-10-06 (`voitures-tks/`). Les plaques d'immatriculation sont floutées **à l'import** : l'entrée de `sources.json` donne les zones à flouter (`blur`, fractions de l'image après rotation), si bien qu'un réimport ne republie jamais une plaque lisible. Contrôlées en pleine résolution le 2026-10-17, plaques des taxis en arrière-plan comprises.
