@@ -215,6 +215,8 @@ En attente : la photo du phare et du monument pour le Village Mayi, et une photo
 
 Retours du 2026-11-29 : la photo principale du jet-ski devient les deux passagères sur le jet-ski bleu en action (`jet-ski-4.jpg`, déjà dans la galerie), choix de Zobel.
 
+Retours du 2026-11-29, suite : nouvelle photo de la Formule Premium, deux voyageuses en gilet de sauvetage à bord d'un bateau (`experiences/formule-premium.jpg`, envoyée par Zobel), à la place du bateau de pêche au gros. Cadrée sur les visages pour la carte (`focus` 50 % 45 %). L'ancienne photo reste utilisée par le bateau de croisière.
+
 ## Véhicules TKS® (feature 006)
 
 Photos des cinq véhicules envoyées par Franck le 2026-10-06 (`voitures-tks/`). Les plaques d'immatriculation sont floutées **à l'import** : l'entrée de `sources.json` donne les zones à flouter (`blur`, fractions de l'image après rotation), si bien qu'un réimport ne republie jamais une plaque lisible. Contrôlées en pleine résolution le 2026-10-17, plaques des taxis en arrière-plan comprises.

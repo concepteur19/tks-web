@@ -14,11 +14,12 @@
   },
   "images": [
     {
-      "src": "../../assets/photos/experiences/croisiere-en-haute-mer.jpg",
+      "src": "../../assets/photos/experiences/formule-premium.jpg",
       "alt": {
-        "fr": "Un bateau de pêche au gros blanc, amarré au ponton sous les drapeaux du Cameroun",
-        "en": "A white sport-fishing boat moored at the pontoon under Cameroonian flags"
-      }
+        "fr": "Deux voyageuses en gilet de sauvetage prennent un selfie à bord d’un bateau, en mer",
+        "en": "Two travellers in life jackets take a selfie aboard a boat at sea"
+      },
+      "focus": "50% 45%"
     }
   ],
   "pricing": {
