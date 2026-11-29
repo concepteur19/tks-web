@@ -42,8 +42,9 @@ test('spécialités culinaires : sur devis, sans montant ni option, photo étiqu
   for (let index = 0; index < (await all.count()); index += 1) {
     const text = plain(await all.nth(index).textContent());
     expect(text).not.toMatch(/FCFA|€/);
-    // Image générée, sauf l'Ebanjea, le maban (2026-10-22) et les gambas (2026-10-27), photographiés.
-    if (/Ebanjea|Maban|Gambas/.test(text))
+    // Image générée, sauf l'Ebanjea, le maban (2026-10-22), les gambas (2026-10-27), les crevettes
+    // et le crabe (2026-11-29), qui ont une vraie photo.
+    if (/Ebanjea|Maban|Gambas|Crevettes|Crabe/.test(text))
       expect(text).not.toMatch(/Photo illustrative|Photo à venir/);
     else expect(text).toContain('Photo illustrative');
   }

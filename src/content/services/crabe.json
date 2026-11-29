@@ -15,12 +15,11 @@
   },
   "images": [
     {
-      "src": "../../assets/photos/illustrations/crabe.jpg",
+      "src": "../../assets/photos/experiences/crabe.jpg",
       "alt": {
-        "fr": "Des crabes en sauce tomate pimentée",
-        "en": "Crabs in a spicy tomato sauce"
-      },
-      "illustrative": true
+        "fr": "Deux crabes grillés sur un lit d’herbes fraîches, avec du citron, sur une assiette noire",
+        "en": "Two grilled crabs on a bed of fresh herbs with lemon, on a black plate"
+      }
     }
   ],
   "pricing": {

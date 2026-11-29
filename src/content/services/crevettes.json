@@ -15,12 +15,11 @@
   },
   "images": [
     {
-      "src": "../../assets/photos/illustrations/crevettes.jpg",
+      "src": "../../assets/photos/experiences/crevettes.jpg",
       "alt": {
-        "fr": "Des crevettes en sauce tomate pimentée, servies avec du plantain",
-        "en": "Shrimps in a spicy tomato sauce, served with plantain"
-      },
-      "illustrative": true
+        "fr": "Des crevettes grillées aux herbes et au citron, servies sur une grande assiette",
+        "en": "Grilled prawns with herbs and lemon, served on a large plate"
+      }
     }
   ],
   "pricing": {

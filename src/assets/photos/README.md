@@ -82,8 +82,6 @@ Consigne commune : *Realistic documentary food photograph taken in Kribi, Camero
 | `illustrations/langouste.jpg` | langouste grillée ouverte, citron vert, plantain frit, sauce pimentée |
 | `illustrations/poisson-braise.jpg` | poisson entier braisé au charbon, plantain, oignons, sauce pimentée |
 | `illustrations/gambas.jpg` | gambas grillées à l'ail et au piment, citron vert |
-| `illustrations/crevettes.jpg` | crevettes sautées en sauce tomate pimentée, plantain |
-| `illustrations/crabe.jpg` | crabes en sauce tomate pimentée, plantain |
 | `illustrations/maban.jpg` | maban : poisson pimenté aux épices, en pot de terre sur feuille de bananier |
 | `illustrations/noix-de-coco.jpg` | noix de coco verte ouverte avec une paille |
 | `illustrations/grillades-de-plage.jpg` | barbecue sur le sable : brochettes de poisson et de viande, maïs |
@@ -211,9 +209,39 @@ Deux photos envoyées par Zobel le 2026-10-22, rangées dans `Elements/tri-par-a
 
 Supprimées car plus utilisées : `experiences/quad.jpg`, `experiences/jacuzzi-naturel-2.jpg`, `accommodation/chambre.jpg`, `accommodation/appartement.jpg` et les illustrations des hébergements, des gambas, du maban et du bateau de croisière.
 
-En attente : la photo du phare et du monument pour le Village Mayi, et une photo de balade à cheval.
+En attente : une photo de balade à cheval. Le monument et le phare du Village Mayi sont arrivés le 2026-11-29.
 
 Retours du 2026-11-29 : la photo principale du jet-ski devient les deux passagères sur le jet-ski bleu en action (`jet-ski-4.jpg`, déjà dans la galerie), choix de Zobel.
+
+Retours du 2026-11-29, suite (photos envoyées par Zobel, originaux dans `Elements/tri-par-activite/retours-2026-11-29/`) :
+
+| Fiche | Changement | Fichiers |
+|---|---|---|
+| Formule Premium | deux voyageuses en gilet de sauvetage à bord d'un bateau, à la place du bateau de pêche au gros ; même photo que la galerie du bateau de croisière, un seul fichier ; cadrée sur les visages (`focus` 50 % 45 %) | `croisiere-en-haute-mer-4.jpg` |
+| Village Bagyeli | le visiteur accroupi auprès d'une habitante, déjà dans la galerie, en photo principale (`focus` 50 % 35 %) | `campement-bagyeli-3.jpg` |
+| Débarcadère de Mboa-Manga | + 3, après la photo principale inchangée | `-2` pirogues dans l'anse, `-3` pêcheurs devant les hangars, `-4` étal du marché au poisson |
+| Gambas | photo remplacée : gambas grillées au citron | `gambas.jpg` |
+| Crevettes, Crabe | vraies photos à la place des illustrations générées (supprimées), sans l'étiquette « Photo illustrative » | `crevettes.jpg`, `crabe.jpg` |
+| Village Mayi | + le monument et le phare | `village-mayi-3.jpg`, `village-mayi-4.jpg` |
+| Séance photo | photo de plage remplacée par sa version haute définition (1920 × 2560) | `seance-photo-5.jpg` |
+| Quad, Formule Aventure | jeune femme sur le quad noir remplacée par sa version haute définition (1920 × 2560) | `quad-6.jpg` |
+
+**Moins de répétitions** (remarque de Zobel, 2026-11-29) : une photo principale ne reprend plus celle d'une autre fiche quand une photo inutilisée de Franck convient. Les nouvelles viennent de `Elements/tri-par-activite/` (sources dans `sources.json`).
+
+| Fiche | Photo principale | Source |
+|---|---|---|
+| Univers Visites & Découvertes | les chutes depuis l'avant d'une pirogue jaune (n'est plus la photo de la fiche des chutes) | `chutes-de-la-lobe-11.jpg` (L9-12) |
+| L'Essentiel de Kribi | deux visiteurs en pirogue face aux chutes | `chutes-de-la-lobe-6.jpg` (L10-02) |
+| Kribi Authentique | visiteurs et habitants du village Bagyeli en forêt | `campement-bagyeli-8.jpg` (L12-08) |
+| Kribi au fil de l'eau | groupe en pirogue sur le fleuve | `excursion-en-pirogue-7.jpg` (L12-05) |
+| Kribi Culture & Patrimoine | le monument du village Mayi (galerie de Mayi) | `village-mayi-3.jpg` |
+| L'âme des pêcheurs | pêcheurs devant les hangars (galerie du débarcadère) | `debarcadere-de-mboa-manga-3.jpg` |
+| Jeux de plage | promeneurs sur la plage, une pirogue au premier plan | `jeux-de-plage.jpg` (L11-09) |
+| Escapades 1, 2, 3 | pirogue vers les chutes ; visiteuse qui photographie ; visiteuse debout sur la pirogue (`focus` 50 % 35 %) | `chutes-de-la-lobe-7`, `-8`, `-9` (L9-07, L9-10, L9-09) |
+| Aventure+ 1, 2, 4 | les chutes depuis un bateau ; jet-ski sur l'eau ; les chutes vues du ciel | `chutes-de-la-lobe-10` (L9-13), `jet-ski-6` (L7-01), `sections/chutes-vue-aerienne` (photo_2026-10-06_07-15-47, 541 × 721 : assez pour une carte, pas pour un grand format) |
+| Adrénaline 1, 2 | jeune femme sur un jet-ski violet ; bouée banane tractée | `jet-ski-7` (L7-06), `bouee-tractee-3` |
+
+Restent partagées faute d'autre photo : Horizons 1 à 3 et Aventure+ 3 (photos de galerie du village Bagyeli et du quad), la Bulle tractée (photo de bouée « à venir »), les véhicules de la mobilité (les deux photos de voitures restantes montrent une plaque lisible), l'univers Activités (le paddle, demandé par Franck) et l'univers Spécialités culinaires.
 
 ## Véhicules TKS® (feature 006)
 
