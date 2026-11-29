@@ -15,6 +15,14 @@
   },
   "images": [
     {
+      "src": "../../assets/photos/experiences/campement-bagyeli-3.jpg",
+      "alt": {
+        "fr": "Un visiteur accroupi auprès d'une habitante, sous un abri du campement",
+        "en": "A visitor crouching beside a resident under a shelter in the camp"
+      },
+      "focus": "50% 35%"
+    },
+    {
       "src": "../../assets/photos/experiences/campement-bagyeli-4.jpg",
       "alt": {
         "fr": "Un couple bagyeli en forêt, elle avec une hotte tressée, lui avec un filet de chasse",
@@ -33,13 +41,6 @@
       "alt": {
         "fr": "Des visiteurs et un habitant au pied d'un grand arbre du campement",
         "en": "Visitors and a resident at the foot of a large tree in the camp"
-      }
-    },
-    {
-      "src": "../../assets/photos/experiences/campement-bagyeli-3.jpg",
-      "alt": {
-        "fr": "Un visiteur accroupi auprès d'une habitante, sous un abri du campement",
-        "en": "A visitor crouching beside a resident under a shelter in the camp"
       }
     },
     {
