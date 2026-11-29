@@ -426,3 +426,4 @@ Cahier « Intégration des Packs Chutes de la Lobé », relayé par Zobel (« un
 - **Les packs s'ajoutent aux catégories existantes** (vocal de 15 h 36) : ils sont importants à montrer, les clients veulent voir des formules toutes prêtes ; rien n'est retiré. Franck en ajoutera d'autres selon les demandes.
 - **Jet-ski** : la nouvelle photo principale attend la fusion de la PR #24.
 - **Formule Premium** : Franck signale que sa photo n'a « toujours pas » changé ; la photo voulue reste à préciser.
+- **Tarifs des dix autres packs** (transmis par Franck le 2026-11-29 au soir, par personne, comme Adrénaline ; « prix individuel » pour Horizons) : Escapades 1, 2, 3 à **10 000, 15 000, 20 000** ; Aventure+ 1, 2, 3, 4 à **40 000, 40 000, 25 000, 50 000** ; Horizons 1, 2, 3 à **25 000, 50 000, 50 000 FCFA**. Plus aucun pack sur devis.

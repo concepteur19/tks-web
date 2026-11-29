@@ -164,7 +164,7 @@ test.describe('formules d’activités', () => {
     );
   });
 
-  test('Packs Chutes de la Lobé : quatre familles, douze packs, tarifs Adrénaline seuls', async ({
+  test('Packs Chutes de la Lobé : quatre familles, douze packs, tarifs par personne', async ({
     page,
   }) => {
     await page.goto('/formules');
@@ -180,11 +180,17 @@ test.describe('formules d’activités', () => {
       await expect(block.getByRole('heading', { level: 3 })).toHaveText(title);
       await expect(block.getByTestId('package-card')).toHaveCount(count);
     }
-    // Tarifs non validés : sur devis, aucun montant (cahier de Franck, point 4).
-    for (const id of ['pack-escapades-1', 'pack-aventure-plus-4', 'pack-horizons-3']) {
+    // Tarifs transmis par Franck le 2026-11-29, par personne.
+    for (const [id, price] of [
+      ['pack-escapades-1', '10 000 FCFA / personne'],
+      ['pack-escapades-3', '20 000 FCFA / personne'],
+      ['pack-aventure-plus-3', '25 000 FCFA / personne'],
+      ['pack-aventure-plus-4', '50 000 FCFA / personne'],
+      ['pack-horizons-1', '25 000 FCFA / personne'],
+    ] as const) {
       const text = plain(await section.locator(`[id="${id}"]`).textContent());
-      expect(text, id).toContain('Sur devis');
-      expect(text, id).not.toMatch(/\d FCFA/);
+      expect(text, id).toContain(price);
+      expect(text, id).not.toContain('Sur devis');
     }
     for (const [id, price, last] of [
       ['pack-adrenaline-1', '40 000 FCFA / personne', 'Bouée tractée'],
@@ -218,7 +224,7 @@ test.describe('formules d’activités', () => {
     await page.goto('/formules/pack-horizons-1');
     await expect(page.locator('h1')).toHaveText('Horizons 1');
     await expect(page.getByTestId('package-items')).toContainText('Visite du village Bagyeli');
-    await expect(page.locator('main')).toContainText('Sur devis');
+    await expect(page.locator('main')).toContainText('25 000 FCFA / personne');
     await expect(page.getByRole('link', { name: 'Personnaliser cette formule' })).toBeVisible();
     await expect(page.locator('nav[aria-label*="Ariane"] a')).toHaveAttribute(
       'href',
