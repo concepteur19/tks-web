@@ -5,7 +5,7 @@
  */
 import { Image } from 'astro:assets';
 import banner from '../../assets/photos/sections/lobe-en-pirogue.jpg';
-import { TOUR_GROUPS } from '../../content/schemas.ts';
+import { PACK_FAMILIES, TOUR_GROUPS } from '../../content/schemas.ts';
 import { t } from '../../i18n/t.ts';
 import type { Locale } from '../../i18n/types.ts';
 import BaseLayout from '../../layouts/BaseLayout.astro';
@@ -29,6 +29,12 @@ const tourGroups = TOUR_GROUPS.map((group) => ({
   group,
   tours: tours.filter((tour) => tour.data.tourGroup === group),
 })).filter(({ tours: grouped }) => grouped.length > 0);
+// Packs Chutes de la Lobé (2026-11-29) : leur propre section, une partie par famille.
+const listedPacks = packs.filter((pack) => !pack.data.packFamily);
+const packFamilies = PACK_FAMILIES.map((family) => ({
+  family,
+  packs: packs.filter((pack) => pack.data.packFamily === family),
+})).filter(({ packs: members }) => members.length > 0);
 ---
 
 <BaseLayout
@@ -112,13 +118,51 @@ const tourGroups = TOUR_GROUPS.map((group) => ({
     </h2>
     <p class="mt-2 text-sm text-fg-muted">{t(locale, 'packages.base')}</p>
     <ul data-reveal-group class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-      {packs.map((pack) => (
+      {listedPacks.map((pack) => (
         <li class="flex">
           <PackageCard pack={pack} locale={locale} />
         </li>
       ))}
     </ul>
-    <div class="mt-8 rounded-card bg-bg-muted p-5" data-section="groups">
+  </section>
+
+  {packFamilies.length > 0 && (
+    <section
+      id="packs-chutes-de-la-lobe"
+      class="mx-auto max-w-(--size-content) scroll-mt-(--size-header) px-4 pb-10 lg:scroll-mt-(--size-header-desktop)"
+      data-section="lobe-packs"
+    >
+      <h2 class="font-display text-2xl font-extrabold text-fg lg:text-3xl">
+        {t(locale, 'packages.lobe.title')}
+      </h2>
+      <p class="mt-2 max-w-prose text-fg-muted">{t(locale, 'packages.lobe.intro')}</p>
+      <p class="mt-1 text-sm text-fg-muted">{t(locale, 'packages.lobe.prices')}</p>
+      {packFamilies.map(({ family, packs: members }) => (
+        <section
+          id={family}
+          class="mt-8 scroll-mt-(--size-header) lg:scroll-mt-(--size-header-desktop)"
+          data-section="pack-family"
+        >
+          <h3 class="font-display text-xl font-extrabold text-fg lg:text-2xl">
+            {t(locale, `packages.family.${family}.title`)}
+          </h3>
+          <p class="mt-2 max-w-prose text-fg-muted">
+            {t(locale, `packages.family.${family}.intro`)}
+          </p>
+          <ul data-reveal-group class="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {members.map((pack) => (
+              <li class="flex">
+                <PackageCard pack={pack} locale={locale} headingLevel={4} />
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </section>
+  )}
+
+  <section class="mx-auto max-w-(--size-content) px-4 pb-10">
+    <div class="rounded-card bg-bg-muted p-5" data-section="groups">
       <h3 class="font-bold text-fg">{t(locale, 'packages.groups.title')}</h3>
       <p class="mt-1 text-sm text-fg-muted">{t(locale, 'packages.groups.text')}</p>
       <a

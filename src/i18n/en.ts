@@ -46,7 +46,7 @@ export const en = {
   'home.accommodation.intro': 'Tell us your budget, we find the place.',
   'home.accommodation.cta': 'See all accommodation',
   'home.packages.title': 'Ready-made trips',
-  'home.packages.cta': 'See the 4 packages',
+  'home.packages.cta': 'See all packages',
   'home.mobility.title': 'Mobility & transport',
   'home.mobility.text': 'Car rental, transfers and private driver to complete your trip',
   'home.mobility.cta': 'See mobility',
@@ -115,6 +115,26 @@ export const en = {
   'packages.tours.note':
     'Starting price per person: it depends on the group, the stops and the season.',
   'packages.customise': 'Customise this tour',
+  'packages.customisePack': 'Customise this package',
+  'packages.customisePackMessage':
+    'Hello Kibreeze, I would like to customise the “{title}” package for {persons} people. {url}',
+  'packages.included': 'Included activities',
+  'packages.lobe.title': 'Lobé Falls packs',
+  'packages.lobe.intro':
+    'A guided visit of the Lobé Falls by dugout canoe, combined with the activities of your choice: four families of packs to enjoy the site at your own pace.',
+  'packages.lobe.prices': 'Prices per person. Packs without a price shown are on request.',
+  'packages.family.escapades.title': 'Kibreeze Escapades',
+  'packages.family.escapades.intro':
+    'The falls by canoe, then a horse ride, a quad ride or both: the essentials of the site in one simple, refreshing outing.',
+  'packages.family.aventure-plus.title': 'Kibreeze Aventure+',
+  'packages.family.aventure-plus.intro':
+    'The falls by canoe and by boat, with the quad, the jet ski or both, for those who want more action.',
+  'packages.family.horizons.title': 'Kibreeze Horizons',
+  'packages.family.horizons.intro':
+    'The falls and a meeting with Bagyeli village, with the quad, the boat or the jet ski: nature, thrills and culture.',
+  'packages.family.adrenaline.title': 'Kibreeze Adrénaline',
+  'packages.family.adrenaline.intro':
+    'The falls, the boat, the jet ski and towed rides: the most intense package, for thrill-seekers.',
   'packages.activities.title': 'Activity packages',
   'packages.base': 'All our packages are priced for 2 people.',
   'packages.groups.title': 'Groups of up to 8 on request',

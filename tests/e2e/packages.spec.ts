@@ -147,8 +147,10 @@ test.describe('formules d’activités', () => {
     const text = plain(await page.locator('main').innerText());
     expect(text.indexOf('Parcours de visite')).toBeLessThan(text.indexOf("Formules d'activités"));
     expect(text).toContain('Tous nos forfaits sont calculés sur une base de 2 personnes.');
-    const cards = page.getByTestId('package-card');
+    const cards = page.locator('[data-section="packages"]').getByTestId('package-card');
     await expect(cards).toHaveCount(4);
+    // Plus les 12 Packs Chutes de la Lobé, dans leur section (2026-11-29).
+    await expect(page.getByTestId('package-card')).toHaveCount(16);
     const evasion = page.locator('[id="formule-evasion"]');
     expect(plain(await evasion.textContent())).toContain('35 000 FCFA / 2 personnes');
     // Kayak, jet-ski ou quad au choix : une ligne, trois liens (retours du 2026-10-27).
@@ -160,6 +162,71 @@ test.describe('formules d’activités', () => {
       'href',
       /^https:\/\/wa\.me\//,
     );
+  });
+
+  test('Packs Chutes de la Lobé : quatre familles, douze packs, tarifs Adrénaline seuls', async ({
+    page,
+  }) => {
+    await page.goto('/formules');
+    const section = page.locator('[id="packs-chutes-de-la-lobe"]');
+    await expect(section.getByRole('heading', { level: 2 })).toHaveText('Packs Chutes de la Lobé');
+    for (const [family, title, count] of [
+      ['escapades', 'Kibreeze Escapades', 3],
+      ['aventure-plus', 'Kibreeze Aventure+', 4],
+      ['horizons', 'Kibreeze Horizons', 3],
+      ['adrenaline', 'Kibreeze Adrénaline', 2],
+    ] as const) {
+      const block = section.locator(`[id="${family}"]`);
+      await expect(block.getByRole('heading', { level: 3 })).toHaveText(title);
+      await expect(block.getByTestId('package-card')).toHaveCount(count);
+    }
+    // Tarifs non validés : sur devis, aucun montant (cahier de Franck, point 4).
+    for (const id of ['pack-escapades-1', 'pack-aventure-plus-4', 'pack-horizons-3']) {
+      const text = plain(await section.locator(`[id="${id}"]`).textContent());
+      expect(text, id).toContain('Sur devis');
+      expect(text, id).not.toMatch(/\d FCFA/);
+    }
+    for (const [id, price, last] of [
+      ['pack-adrenaline-1', '40 000 FCFA / personne', 'Bouée tractée'],
+      ['pack-adrenaline-2', '45 000 FCFA / personne', 'Bulle tractée'],
+    ] as const) {
+      const card = section.locator(`[id="${id}"]`);
+      expect(plain(await card.textContent())).toContain(price);
+      const items = card.locator('ul li');
+      await expect(items).toHaveCount(4);
+      await expect(items.nth(0)).toHaveText('Visite guidée des chutes de la Lobé en pirogue');
+      // L'excursion en bateau mène aux chutes, qui proposent pirogue et chaloupe (vocal du 2026-11-29).
+      await expect(items.nth(1).getByRole('link')).toHaveAttribute(
+        'href',
+        '/experiences/chutes-de-la-lobe',
+      );
+      await expect(items.nth(3)).toHaveText(last);
+    }
+  });
+
+  test('chaque formule a sa fiche : activités incluses, tarif, ajout et personnalisation', async ({
+    page,
+  }) => {
+    await page.goto('/formules');
+    await page.locator('[id="formule-premium"]').getByTestId('package-link').click();
+    await expect(page).toHaveURL(/\/formules\/formule-premium$/);
+    await expect(page.getByTestId('package-items').locator('li')).toHaveCount(8);
+    await expect(page.locator('nav[aria-label*="Ariane"] a')).toHaveAttribute(
+      'href',
+      '/formules#formules',
+    );
+    await page.goto('/formules/pack-horizons-1');
+    await expect(page.locator('h1')).toHaveText('Horizons 1');
+    await expect(page.getByTestId('package-items')).toContainText('Visite du village Bagyeli');
+    await expect(page.locator('main')).toContainText('Sur devis');
+    await expect(page.getByRole('link', { name: 'Personnaliser cette formule' })).toBeVisible();
+    await expect(page.locator('nav[aria-label*="Ariane"] a')).toHaveAttribute(
+      'href',
+      '/formules#packs-chutes-de-la-lobe',
+    );
+    await page.goto('/en/packages/pack-adrenaline-1');
+    await expect(page.locator('main')).toContainText('40,000 FCFA / person');
+    await expect(page.getByRole('link', { name: 'Customise this package' })).toBeVisible();
   });
 
   test('ajouter Évasion : une ligne, puis « Déjà dans mon séjour »', async ({ page }) => {

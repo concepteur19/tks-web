@@ -19,7 +19,8 @@
       "alt": {
         "fr": "Un grand feu sur le sable, la nuit",
         "en": "A large fire on the sand at night"
-      }
+      },
+      "focus": "50% 40%"
     },
     {
       "src": "../../assets/photos/experiences/feu-de-plage-2.jpg",

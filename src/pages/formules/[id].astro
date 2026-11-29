@@ -1,11 +1,12 @@
 ---
-/** Fiche d'un parcours (010) : une page par parcours publié. */
+/** Fiche d'un parcours (010) ou d'une formule (2026-11-29) : une page chacun. */
 import TourDetail from '../../components/packages/TourDetail.astro';
-import { getTours } from '../../lib/catalog.ts';
+import { getPackages, getTours } from '../../lib/catalog.ts';
 
 export async function getStaticPaths() {
-  const tours = await getTours();
-  return tours.map((tour) => ({ params: { id: tour.id }, props: { tour } }));
+  // Parcours (010) et formules (2026-11-29) : une fiche chacun, même gabarit.
+  const entries = [...(await getTours()), ...(await getPackages())];
+  return entries.map((tour) => ({ params: { id: tour.id }, props: { tour } }));
 }
 
 const { tour } = Astro.props;

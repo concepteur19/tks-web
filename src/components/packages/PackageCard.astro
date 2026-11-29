@@ -9,8 +9,8 @@ import QuickAdd from '../../features/selection/QuickAdd.tsx';
 import { getRoutePath } from '../../i18n/routes.ts';
 import { localize, t } from '../../i18n/t.ts';
 import type { Locale } from '../../i18n/types.ts';
-import { getExperiences, getOptions } from '../../lib/catalog.ts';
 import { env } from '../../lib/env.ts';
+import { lineParts, packageLines } from '../../lib/packageLines.ts';
 import { getPageCatalog } from '../../lib/pageCatalog.ts';
 import { buildWhatsAppUrl } from '../../lib/seo.ts';
 import Icon from '../Icon.astro';
@@ -22,43 +22,23 @@ import { imageTag } from '../../lib/imageTag.ts';
 interface Props {
   pack: CollectionEntry<'services'>;
   locale: Locale;
+  /** Niveau du titre : 4 dans une famille de packs, sous son propre titre de niveau 3. */
+  headingLevel?: 3 | 4;
 }
 
-const { pack, locale } = Astro.props;
+const { pack, locale, headingLevel = 3 } = Astro.props;
+const Heading = `h${headingLevel}` as const;
 const { data } = pack;
 const title = localize(data.title, locale);
 const image = data.images?.[0];
-const [experiences, options, islandCatalog] = await Promise.all([
-  getExperiences(),
-  getOptions(),
-  getPageCatalog(),
-]);
-const experienceIds = new Set(experiences.map((entry) => entry.id));
-const toItem = (id: string) => {
-  const entry = [...experiences, ...options].find((service) => service.id === id)!;
-  return {
-    title: localize(entry.data.title, locale),
-    href: experienceIds.has(id) ? `${getRoutePath('experiences', locale)}/${id}` : undefined,
-  };
-};
-// Une ligne par entrée ; un groupe au choix tient sur une ligne (retours du 2026-10-27).
-const lines = (data.serviceIds ?? []).map((entry) =>
-  (Array.isArray(entry) ? entry : [entry]).map(toItem),
-);
-// Morceaux d'une ligne, en une seule expression pour éviter les espaces parasites : « Kayak, Jet-ski ou Quad, au choix ».
-const parts = (items: ReturnType<typeof toItem>[]) =>
-  items.flatMap((item, index) => [
-    ...(index === 0 ? [] : [index === items.length - 1 ? ` ${t(locale, 'packages.or')} ` : ', ']),
-    item,
-    ...(items.length > 1 && index === items.length - 1
-      ? [`, ${t(locale, 'packages.choice')}`]
-      : []),
-  ]);
+const [lines, islandCatalog] = await Promise.all([packageLines(pack, locale), getPageCatalog()]);
 const islandService = islandCatalog.find((entry) => entry.id === pack.id)!;
-const pageUrl = new URL(getRoutePath('packages', locale), `${env.siteUrl}/`).toString();
+// Chaque formule a sa fiche (2026-11-29) : le titre et la demande WhatsApp y mènent.
+const packPath = `${getRoutePath('packages', locale)}/${pack.id}`;
+const pageUrl = new URL(packPath, `${env.siteUrl}/`).toString();
 const requestHref = buildWhatsAppUrl(
   env.whatsappNumber,
-  t(locale, 'packages.requestMessage', { title, url: `${pageUrl}#${pack.id}` }),
+  t(locale, 'packages.requestMessage', { title, url: pageUrl }),
 );
 ---
 
@@ -91,7 +71,11 @@ const requestHref = buildWhatsAppUrl(
     </div>
   )}
   <div class="flex flex-1 flex-col gap-3 p-5">
-    <h3 class="font-display text-xl font-bold text-fg uppercase">{title}</h3>
+    <Heading class="font-display text-xl font-bold text-fg uppercase">
+      <a href={packPath} class="hover:underline" data-testid="package-link">
+        {title}
+      </a>
+    </Heading>
     <ul class="space-y-1.5 text-sm text-fg">
       {lines.map((items) => (
         <li class="flex items-center gap-2">
@@ -99,7 +83,7 @@ const requestHref = buildWhatsAppUrl(
             <Icon name="check" size={16} />
           </span>
           <span>
-            {parts(items).map((part) =>
+            {lineParts(items, locale).map((part) =>
               typeof part === 'string' ? (
                 part
               ) : part.href ? (

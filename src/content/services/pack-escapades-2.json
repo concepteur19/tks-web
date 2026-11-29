@@ -1,0 +1,49 @@
+{
+  "title": {
+    "fr": "Escapades 2",
+    "en": "Escapades 2"
+  },
+  "section": "formule",
+  "packFamily": "escapades",
+  "shortDescription": {
+    "fr": "La visite guidée des chutes de la Lobé en pirogue et le quad",
+    "en": "A guided visit of the Lobé Falls by dugout canoe and a quad ride"
+  },
+  "description": {
+    "fr": "La visite guidée des chutes de la Lobé en pirogue et le quad. Un pack des chutes de la Lobé, sur devis en attendant son tarif, ajustable avec nous.",
+    "en": "A guided visit of the Lobé Falls by dugout canoe and a quad ride. A Lobé Falls pack, on request until its price is set, which we can adjust with you."
+  },
+  "images": [
+    {
+      "src": "../../assets/photos/experiences/quad-3.jpg",
+      "alt": {
+        "fr": "Une jeune femme sur un quad, au bord de la mer",
+        "en": "A young woman on a quad bike by the sea"
+      }
+    }
+  ],
+  "pricing": {
+    "kind": "quote"
+  },
+  "quantity": {
+    "dimensions": [
+      {
+        "kind": "persons",
+        "min": 1,
+        "max": 20,
+        "default": 2
+      }
+    ]
+  },
+  "serviceIds": [
+    {
+      "serviceId": "chutes-de-la-lobe",
+      "label": {
+        "fr": "Visite guidée des chutes de la Lobé en pirogue",
+        "en": "Guided visit of the Lobé Falls by dugout canoe"
+      }
+    },
+    "quad"
+  ],
+  "order": 120
+}

@@ -1,0 +1,63 @@
+{
+  "title": {
+    "fr": "Horizons 2",
+    "en": "Horizons 2"
+  },
+  "section": "formule",
+  "packFamily": "horizons",
+  "shortDescription": {
+    "fr": "La visite guidée des chutes de la Lobé en pirogue, une excursion en bateau, le quad et la visite du village Bagyeli",
+    "en": "A guided visit of the Lobé Falls by dugout canoe, a boat excursion, a quad ride and a visit of Bagyeli village"
+  },
+  "description": {
+    "fr": "La visite guidée des chutes de la Lobé en pirogue, une excursion en bateau, le quad et la visite du village Bagyeli. Un pack des chutes de la Lobé, sur devis en attendant son tarif, ajustable avec nous.",
+    "en": "A guided visit of the Lobé Falls by dugout canoe, a boat excursion, a quad ride and a visit of Bagyeli village. A Lobé Falls pack, on request until its price is set, which we can adjust with you."
+  },
+  "images": [
+    {
+      "src": "../../assets/photos/experiences/campement-bagyeli-6.jpg",
+      "alt": {
+        "fr": "Des visiteurs en gilet de sauvetage remontent la rivière en pirogue",
+        "en": "Visitors in life jackets heading upriver by canoe"
+      }
+    }
+  ],
+  "pricing": {
+    "kind": "quote"
+  },
+  "quantity": {
+    "dimensions": [
+      {
+        "kind": "persons",
+        "min": 1,
+        "max": 20,
+        "default": 2
+      }
+    ]
+  },
+  "serviceIds": [
+    {
+      "serviceId": "chutes-de-la-lobe",
+      "label": {
+        "fr": "Visite guidée des chutes de la Lobé en pirogue",
+        "en": "Guided visit of the Lobé Falls by dugout canoe"
+      }
+    },
+    {
+      "serviceId": "chutes-de-la-lobe",
+      "label": {
+        "fr": "Excursion en bateau",
+        "en": "Boat excursion"
+      }
+    },
+    "quad",
+    {
+      "serviceId": "campement-bagyeli",
+      "label": {
+        "fr": "Visite du village Bagyeli",
+        "en": "Visit of Bagyeli village"
+      }
+    }
+  ],
+  "order": 190
+}

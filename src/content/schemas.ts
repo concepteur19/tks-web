@@ -21,6 +21,20 @@ export const ACCOMMODATION_TYPES = ['chambre', 'studio', 'appartement', 'villa']
 export const TOUR_GROUPS = ['culture-decouverte'] as const;
 export type TourGroup = (typeof TOUR_GROUPS)[number];
 
+/** Familles des Packs Chutes de la Lobé, chacune sous son titre sur la page Formules (2026-11-29). */
+export const PACK_FAMILIES = ['escapades', 'aventure-plus', 'horizons', 'adrenaline'] as const;
+export type PackFamily = (typeof PACK_FAMILIES)[number];
+
+/** Entrée d'une formule : prestation, groupe au choix, ou prestation sous un libellé propre. */
+export type PackageEntry =
+  string | string[] | { serviceId: string; label: { fr: string; en?: string | undefined } };
+
+/** Identifiants des prestations citées par une entrée de formule. */
+export function entryServiceIds(entry: PackageEntry): string[] {
+  if (typeof entry === 'string') return [entry];
+  return Array.isArray(entry) ? entry : [entry.serviceId];
+}
+
 export const PRICE_UNITS = [
   'per_person',
   'per_group',
@@ -257,17 +271,21 @@ export function serviceSchema<Src extends z.ZodTypeAny>(src: Src) {
       tourGroup: z.enum(TOUR_GROUPS).optional(),
       /**
        * Formule (005) : prestations du catalogue qu'elle contient. Une entrée peut être un
-       * groupe de prestations au choix (« kayak, jet-ski ou quad », retours du 2026-10-27).
+       * groupe de prestations au choix (« kayak, jet-ski ou quad », retours du 2026-10-27), ou
+       * une prestation sous un libellé propre (« Excursion en bateau » mène aux chutes, 2026-11-29).
        */
       serviceIds: z
         .array(
           z.union([
             z.string().min(1),
             z.array(z.string().min(1)).min(2, 'au moins deux prestations au choix'),
+            z.object({ serviceId: z.string().min(1), label: localizedString }).strict(),
           ]),
         )
         .min(2, 'au moins deux prestations')
         .optional(),
+      /** Formule des Packs Chutes de la Lobé : sa famille, qui la range sous son titre. */
+      packFamily: z.enum(PACK_FAMILIES).optional(),
       /** Étiquette de carte (« Le plus complet »). */
       badge: localizedString.optional(),
       /** Mobilité (006) : modèles d'une catégorie de véhicule. Absent pour un service. */
@@ -286,6 +304,7 @@ export function serviceSchema<Src extends z.ZodTypeAny>(src: Src) {
         ['steps', 'parcours', 'un parcours'],
         ['tourGroup', 'parcours', 'un parcours', { optional: true }],
         ['serviceIds', 'formule', 'une formule'],
+        ['packFamily', 'formule', 'une formule', { optional: true }],
         ['models', 'mobilite', 'la mobilité', { optional: true }],
       ] as const;
       for (const [field, section, label, rule] of sectionFields) {
@@ -378,7 +397,7 @@ export function catalogIssues(
         issues.push(`services/${service.id} → steps[${index}] : ${unknown(step.serviceId)}`);
       }
     });
-    for (const id of (data.serviceIds ?? []).flat()) {
+    for (const id of (data.serviceIds ?? []).flatMap(entryServiceIds)) {
       if (!published.has(id)) issues.push(`services/${service.id} → serviceIds : ${unknown(id)}`);
     }
     // Le titre d'un palier cite son prix (ligne de séjour, message) : il doit rester juste (005).
