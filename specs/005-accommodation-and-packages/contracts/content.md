@@ -41,7 +41,7 @@ Contient expériences, options, paliers, parcours et formules publiés. Adresse 
 |---|---|---|
 | `experience` | `/experiences/<id>` | `/en/experiences/<id>` |
 | `hebergement` | `/hebergements#<id>` | `/en/accommodation#<id>` |
-| `parcours`, `formule` | `/formules#<id>` | `/en/packages#<id>` |
+| `parcours`, `formule` | `/formules/<id>` (fiche, depuis le 2026-11-29) | `/en/packages/<id>` |
 
 ## Chaînes d'interface ajoutées (FR / EN)
 

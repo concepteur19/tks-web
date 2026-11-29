@@ -12,7 +12,7 @@ import { prefersReducedMotion } from '../../lib/motion.ts';
 import { buildWhatsAppUrl, WHATSAPP_ICON_PATH } from '../../lib/whatsapp.ts';
 import { buildSelectionMessage, describeQuantities } from '../whatsapp/buildSelectionMessage.ts';
 import QuantityStepper from './QuantityStepper.tsx';
-import { MAX_SESSIONS, quantityRuleOf } from './selection.ts';
+import { clampTravelers, MAX_SESSIONS, quantityRuleOf } from './selection.ts';
 import { $selection, clear, getCatalog, remove, setStay, update } from './store.ts';
 
 const INFO_ICON =
@@ -40,6 +40,9 @@ export default function StayPage({
   const dialog = useRef<HTMLDialogElement>(null);
   const estimate = computeEstimate(selection, catalog);
   const empty = estimate.lines.length === 0;
+  // Lignes en train de se replier (009). Déclaré avant le retour de l'état vide : un hook ne
+  // s'appelle jamais sous condition.
+  const [leaving, setLeaving] = useState<ReadonlySet<string>>(new Set());
 
   useEffect(() => {
     document.body.dataset.stayFilled = empty ? 'false' : 'true';
@@ -84,10 +87,18 @@ export default function StayPage({
   const remindStay = !(selection.stay.arrival || selection.stay.dates) || !selection.stay.travelers;
 
   // Ligne retirée (009) : elle se replie, puis quitte la sélection à la fin de la transition ;
-  // immédiatement sous « réduire les animations ».
-  const [leaving, setLeaving] = useState<ReadonlySet<string>>(new Set());
+  // immédiatement sous « réduire les animations ». Une fois retirée, elle sort aussi de `leaving` :
+  // rajoutée plus tard (autre onglet, retour arrière), elle doit réapparaître dépliée.
   const removeLine = (serviceId: string) =>
     prefersReducedMotion() ? remove(serviceId) : setLeaving((ids) => new Set(ids).add(serviceId));
+  const finishRemoval = (serviceId: string) => {
+    remove(serviceId);
+    setLeaving((ids) => {
+      const next = new Set(ids);
+      next.delete(serviceId);
+      return next;
+    });
+  };
 
   const line = (entry: EstimateLine) => {
     const service = catalog.get(entry.serviceId);
@@ -106,7 +117,7 @@ export default function StayPage({
         data-leaving={leaving.has(entry.serviceId) ? '' : undefined}
         onTransitionEnd={(event) => {
           if (event.target === event.currentTarget && leaving.has(entry.serviceId)) {
-            remove(entry.serviceId);
+            finishRemoval(entry.serviceId);
           }
         }}
       >
@@ -320,13 +331,12 @@ export default function StayPage({
               inputMode="numeric"
               placeholder={t(locale, 'stay.travelersPlaceholder')}
               value={selection.stay.travelers ?? ''}
-              onChange={(event) => {
-                const value = Number((event.target as HTMLInputElement).value);
+              onChange={(event) =>
                 setStay({
                   ...selection.stay,
-                  travelers: Number.isFinite(value) ? value : undefined,
-                });
-              }}
+                  travelers: clampTravelers((event.target as HTMLInputElement).value),
+                })
+              }
               class="border-border bg-bg text-fg min-h-11 w-full rounded-md border px-3 text-sm"
             />
           </label>

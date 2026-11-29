@@ -239,6 +239,16 @@ function isIsoDate(value: unknown): value is string {
   return !Number.isNaN(date.getTime()) && date.toISOString().startsWith(value);
 }
 
+/**
+ * Nombre de voyageurs saisi : arrondi et ramené de 1 à 50 (60 donne 50) ; vide ou illisible,
+ * aucun nombre. La relecture du stockage (`cleanStay`) écarte au contraire une valeur hors bornes.
+ */
+export function clampTravelers(input: string): number | undefined {
+  const value = Number(input);
+  if (input.trim() === '' || !Number.isFinite(value)) return undefined;
+  return Math.min(MAX_TRAVELERS, Math.max(1, Math.round(value)));
+}
+
 function cleanStay(stay: unknown): Stay {
   if (!stay || typeof stay !== 'object') return {};
   const { dates, arrival, departure, travelers } = stay as Record<string, unknown>;
