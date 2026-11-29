@@ -39,10 +39,14 @@ test.describe('parcours de visite', () => {
       await expect(essentiel.locator('[data-degressive]')).toHaveCount(1);
       await expect(essentiel.locator('ol li')).toHaveCount(4);
       await expect(essentiel.locator('ol li a')).toHaveCount(4);
-      for (const id of ['kribi-et-ebodje', 'au-fil-de-l-eau']) {
+      // Tarifs donnés par Franck en novembre 2026 : plus aucun parcours sur devis.
+      for (const [id, price] of [
+        ['kribi-et-ebodje', lang === 'fr' ? '65 000 FCFA' : '65,000 FCFA'],
+        ['au-fil-de-l-eau', lang === 'fr' ? '15 000 FCFA' : '15,000 FCFA'],
+      ] as const) {
         const card = page.locator(`[id="${id}"]`);
-        expect(plain(await card.textContent())).toContain(quote);
-        expect(plain(await card.textContent())).not.toContain(note);
+        expect(plain(await card.textContent())).toContain(price);
+        expect(plain(await card.textContent())).not.toContain(quote);
         await expect(card.getByTestId('line-customizer')).toHaveCount(1);
       }
       // « Fleuve Lobé » n'a pas de fiche : texte sans lien.
@@ -82,10 +86,10 @@ test.describe('parcours de visite', () => {
     );
   });
 
-  test('Kribi & Ebodjé pour 3 : ligne sur devis', async ({ page }) => {
+  test('Kribi & Ebodjé pour 3 : ligne à 195 000 FCFA', async ({ page }) => {
     await page.setViewportSize({ width: 360, height: 800 });
     await seedSelection(page, [{ serviceId: 'kribi-et-ebodje', quantities: [3] }]);
-    await expect(page.getByTestId('stay-line')).toContainText('Sur devis');
+    expect(plain(await page.getByTestId('stay-line').textContent())).toContain('195 000 FCFA');
   });
 
   test('sans JavaScript, chaque parcours se demande sur WhatsApp', async ({ browser }) => {
@@ -121,7 +125,7 @@ test.describe('formules d’activités', () => {
     const cards = page.getByTestId('package-card');
     await expect(cards).toHaveCount(4);
     const evasion = page.locator('[id="formule-evasion"]');
-    expect(plain(await evasion.textContent())).toContain('50 000 FCFA / 2 personnes');
+    expect(plain(await evasion.textContent())).toContain('35 000 FCFA / 2 personnes');
     // Kayak, jet-ski ou quad au choix : une ligne, trois liens (retours du 2026-10-27).
     await expect(evasion.locator('ul li')).toHaveCount(5);
     await expect(evasion.locator('ul a')).toHaveCount(7);
@@ -149,7 +153,7 @@ test.describe('formules d’activités', () => {
     await page.goto('/sejour');
     const line = page.getByTestId('stay-line');
     await expect(line).toHaveCount(1);
-    expect(plain(await line.textContent())).toContain('50 000 FCFA');
+    expect(plain(await line.textContent())).toContain('35 000 FCFA');
   });
 
   test('séjour logement + parcours + formule + expérience : message complet', async ({ page }) => {
@@ -174,6 +178,6 @@ test.describe('formules d’activités', () => {
     await page.goto('/');
     const teaser = plain(await page.locator('[data-section="packages"]').textContent());
     expect(teaser).toContain('55 000 FCFA');
-    expect(teaser).toContain('80 000 FCFA');
+    expect(teaser).toContain('60 000 FCFA');
   });
 });

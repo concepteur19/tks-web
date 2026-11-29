@@ -81,8 +81,8 @@
         "en": "Discovery package"
       },
       "summary": {
-        "fr": "Chutes, pirogue, campement, musée, guide",
-        "en": "Falls, canoe, camp, museum, guide"
+        "fr": "Chutes, pirogue, campement, musée, quad, guide",
+        "en": "Falls, canoe, camp, museum, quad bike, guide"
       }
     },
     {
@@ -92,8 +92,8 @@
         "en": "Adventure package"
       },
       "summary": {
-        "fr": "Chutes, pirogue, quad, jet-ski, kayak, cheval",
-        "en": "Falls, canoe, quad bike, jet ski, kayak, horse riding"
+        "fr": "Chutes, pirogue, quad, jet-ski, kayak, cheval, jacuzzi",
+        "en": "Falls, canoe, quad bike, jet ski, kayak, horse riding, jacuzzi"
       }
     }
   ]

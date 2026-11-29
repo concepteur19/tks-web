@@ -23,7 +23,7 @@
   ],
   "pricing": {
     "kind": "fixed",
-    "amount": 50000,
+    "amount": 35000,
     "unit": "per_couple"
   },
   "quantity": {

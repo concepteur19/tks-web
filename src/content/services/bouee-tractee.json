@@ -10,8 +10,8 @@
     "en": "Hold on tight for the thrills!"
   },
   "description": {
-    "fr": "Préparez-vous à rire, à vous accrocher et à faire le plein d’énergie ! Tracté sur l’eau par un bateau, profitez d’une activité pleine de mouvement et de sensations, idéale pour ajouter une dose de fun à votre journée à Kribi.",
-    "en": "Get ready to laugh, hold on and recharge your batteries! Towed across the water by a boat, enjoy an activity full of movement and thrills, perfect for adding a dose of fun to your day in Kribi."
+    "fr": "Vivez une expérience nautique pleine d’adrénaline en vous laissant tracter sur l’eau à bord d’une bouée gonflable. Une activité idéale pour les amateurs de sensations et de divertissement.",
+    "en": "Enjoy an adrenaline-packed water experience, towed across the water on an inflatable tube. Ideal for thrill-seekers and fun-lovers."
   },
   "images": [
     {
@@ -56,8 +56,20 @@
   "conditions": {
     "included": [
       {
-        "fr": "Bouée et encadrement",
-        "en": "Tube and supervision"
+        "fr": "Mise à disposition de la bouée tractée",
+        "en": "Towed tube provided"
+      },
+      {
+        "fr": "Bateau tracteur et pilote",
+        "en": "Towing boat and driver"
+      },
+      {
+        "fr": "Gilet de sauvetage",
+        "en": "Life jacket"
+      },
+      {
+        "fr": "Encadrement et briefing de sécurité",
+        "en": "Supervision and safety briefing"
       }
     ],
     "excluded": [

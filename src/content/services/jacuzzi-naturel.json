@@ -10,8 +10,8 @@
     "en": "A break in the heart of nature"
   },
   "description": {
-    "fr": "Et si vous vous accordiez un moment de fraîcheur et de détente dans un cadre naturel ? Profitez d’une pause pour vous ressourcer, vous déconnecter du quotidien et savourer le plaisir d’être en pleine nature.",
-    "en": "Why not treat yourself to a cool, relaxing moment in a natural setting? Take a break to recharge, switch off from everyday life and enjoy the pleasure of being out in nature."
+    "fr": "Offrez-vous un moment de détente dans un environnement naturel et profitez d’une expérience de relaxation au cœur des paysages de Kribi.",
+    "en": "Treat yourself to a relaxing moment in a natural setting and unwind in the heart of Kribi’s landscapes."
   },
   "images": [
     {
@@ -84,6 +84,20 @@
       {
         "fr": "L'accès dépend des conditions naturelles et de la météo",
         "en": "Access depends on natural conditions and the weather"
+      }
+    ],
+    "included": [
+      {
+        "fr": "Accès à l’espace de baignade",
+        "en": "Access to the bathing area"
+      },
+      {
+        "fr": "Accompagnement par un guide",
+        "en": "Accompanied by a guide"
+      },
+      {
+        "fr": "Présence d’un maître-nageur",
+        "en": "A lifeguard on site"
       }
     ]
   }

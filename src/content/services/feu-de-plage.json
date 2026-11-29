@@ -10,8 +10,8 @@
     "en": "Evenings that bring people together"
   },
   "description": {
-    "fr": "Le crépitement du feu, la brise du soir et les conversations qui se prolongent… Réunissez vos proches autour d’un feu de plage pour partager un moment chaleureux, rire, raconter des histoires et créer de beaux souvenirs sous le ciel de Kribi.",
-    "en": "The crackle of the fire, the evening breeze and conversations that go on and on… Gather your loved ones around a beach bonfire to share a warm moment, laugh, tell stories and make lovely memories under the Kribi sky."
+    "fr": "Partagez une soirée chaleureuse au bord de l’océan autour d’un feu de camp, dans une atmosphère conviviale et détendue.",
+    "en": "Share a warm evening by the ocean around a campfire, in a friendly, relaxed atmosphere."
   },
   "images": [
     {
@@ -56,8 +56,16 @@
   "conditions": {
     "included": [
       {
-        "fr": "Organisation du feu",
-        "en": "Bonfire set-up"
+        "fr": "Organisation et installation du feu de camp",
+        "en": "Campfire organisation and set-up"
+      },
+      {
+        "fr": "Mise à disposition du bois",
+        "en": "Firewood provided"
+      },
+      {
+        "fr": "Matériel nécessaire à l’allumage et à l’installation",
+        "en": "Equipment needed to light and set up the fire"
       }
     ],
     "excluded": [

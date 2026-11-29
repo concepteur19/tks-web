@@ -77,7 +77,7 @@ test('Mon séjour : les voyageurs règlent les personnes, chaque ligne ses sessi
   await expect(line).toContainText('40 000 FCFA');
   const href = await page.locator('[data-testid="send-stay"]:visible').first().getAttribute('href');
   expect(plain(decodedMessage(href))).toContain(
-    'Chutes de la Lobé — 4 personnes × 2 sessions : 40 000 FCFA',
+    'Chutes de la Lobé — tarif Pirogue × 4 personnes × 2 sessions : 40 000 FCFA',
   );
 });
 

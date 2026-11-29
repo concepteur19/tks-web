@@ -2,9 +2,10 @@ import { expect, test } from '@playwright/test';
 import { decodedMessage, plain, seedSelection, storedSelection, waitForIslands } from './stay.ts';
 
 const FULL = [
-  { serviceId: 'excursion-en-pirogue', quantities: [6], optionIds: ['guide-touristique'] },
+  { serviceId: 'excursion-en-pirogue', quantities: [6] },
+  // Ligne enregistrée avant les tarifs pirogue / chaloupe : elle reprend la pirogue.
   { serviceId: 'chutes-de-la-lobe', quantities: [2] },
-  { serviceId: 'village-ebodje' },
+  { serviceId: 'pique-nique-en-bord-de-mer' },
 ];
 
 test.beforeEach(async ({ page }) => {
@@ -16,11 +17,10 @@ test('lignes, quantités, total, équivalent en euros et prestations sur devis',
   await expect(page.getByTestId('stay-line')).toHaveCount(3);
   const pirogue = plain(await page.getByTestId('stay-line').first().textContent());
   expect(pirogue).toContain('6 personnes');
-  expect(pirogue).toContain('Guide touristique');
-  expect(pirogue).toContain('40 000 FCFA');
+  expect(pirogue).toContain('35 000 FCFA');
   const total = plain(await page.locator('[data-testid="stay-total"]:visible').textContent());
   expect(total).toContain('Total indicatif');
-  expect(total).toContain('50 000 FCFA');
+  expect(total).toContain('45 000 FCFA');
   expect(total).toContain('€');
   expect(total).toContain('+ 1 prestation sur devis');
   await expect(page.getByTestId('stay-count')).toHaveText('3 prestations sélectionnées');
@@ -34,10 +34,10 @@ test('modifier une quantité et retirer une ligne mettent total et compteur à j
   await lobe.getByRole('button', { name: /^Augmenter/ }).click();
   await expect(lobe).toContainText('2 personnes × 2 sessions');
   expect(plain(await page.locator('[data-testid="stay-total"]:visible').textContent())).toContain(
-    '60 000 FCFA',
+    '55 000 FCFA',
   );
   await page
-    .getByRole('button', { name: 'Retirer Village Ebodjé et tortues marines de mon séjour' })
+    .getByRole('button', { name: 'Retirer Pique-nique en bord de mer de mon séjour' })
     .click();
   await expect(page.getByTestId('stay-line')).toHaveCount(2);
   await expect(page.locator('[data-testid="stay-badge"]:visible')).toHaveText(/^2/);
@@ -87,7 +87,7 @@ test('changer de langue garde les lignes et traduit libellés et montants', asyn
   await expect(page.getByTestId('stay-line')).toHaveCount(3);
   await expect(page.getByTestId('stay-line').first()).toContainText('Dugout canoe trip');
   expect(plain(await page.locator('[data-testid="stay-total"]:visible').textContent())).toContain(
-    '50,000 FCFA',
+    '45,000 FCFA',
   );
 });
 
@@ -123,15 +123,17 @@ test('sur ordinateur, le panneau du total reste visible au défilement', async (
   await expect(page.locator('[data-testid="send-stay"]:visible')).toBeInViewport();
 });
 
-test('Mon séjour respecte le minimum du Village Bagyeli', async ({ page }) => {
+test('une ancienne ligne du Village Bagyeli reprend le tarif individuel', async ({ page }) => {
   await seedSelection(page, [{ serviceId: 'campement-bagyeli', quantities: [2] }]);
-  await expect(page.getByRole('button', { name: /^Diminuer : Village Bagyeli/ })).toBeDisabled();
+  const line = plain(await page.getByTestId('stay-line').textContent());
+  expect(line).toContain('Individuel');
+  expect(line).toContain('20 000 FCFA');
 });
 
 test('un tarif du campement qui n’existe plus est retiré, avec un message', async ({ page }) => {
   await seedSelection(page, [
     ...FULL,
-    { serviceId: 'campement-bagyeli', tierId: 'couple', quantities: [] },
+    { serviceId: 'campement-bagyeli', tierId: 'famille', quantities: [] },
   ]);
   await expect(page.getByTestId('stay-line')).toHaveCount(3);
   await expect(page.getByTestId('toast')).toContainText('n’est plus proposée'.replace('’', "'"));

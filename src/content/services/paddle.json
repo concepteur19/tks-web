@@ -10,8 +10,8 @@
     "en": "The balance between relaxation and adventure"
   },
   "description": {
-    "fr": "Debout sur votre planche, profitez d’un point de vue différent sur l’eau et laissez le rythme des vagues vous accompagner. Le paddle est une belle façon de combiner détente, équilibre et découverte, tout en savourant l’atmosphère du littoral.",
-    "en": "Standing on your board, enjoy a different view of the water and let the rhythm of the waves carry you along. Paddleboarding is a lovely way to combine relaxation, balance and discovery while soaking up the coastal atmosphere."
+    "fr": "Découvrez les plaisirs de la glisse et de l’équilibre sur l’eau avec une activité de paddle, idéale pour profiter du cadre naturel de Kribi.",
+    "en": "Discover the joys of gliding and balancing on the water with stand-up paddle, ideal for enjoying Kribi’s natural setting."
   },
   "images": [
     {
@@ -41,8 +41,24 @@
   "conditions": {
     "included": [
       {
-        "fr": "Paddle et équipement fourni",
-        "en": "Paddle board and equipment provided"
+        "fr": "Mise à disposition de la planche",
+        "en": "Board provided"
+      },
+      {
+        "fr": "Pagaie",
+        "en": "Paddle"
+      },
+      {
+        "fr": "Gilet de sauvetage",
+        "en": "Life jacket"
+      },
+      {
+        "fr": "Supervision par un moniteur",
+        "en": "Supervised by an instructor"
+      },
+      {
+        "fr": "Briefing de sécurité",
+        "en": "Safety briefing"
       }
     ],
     "excluded": [

@@ -10,8 +10,8 @@
     "en": "Head out to sea"
   },
   "description": {
-    "fr": "Changez de perspective et laissez la côte s’éloigner doucement derrière vous. À bord, profitez de l’air marin, de l’horizon à perte de vue et de la sensation de liberté que seule une sortie en mer peut offrir. Une expérience à partager pour vivre Kribi autrement.",
-    "en": "Change your perspective and let the coast slowly fade behind you. On board, enjoy the sea air, the endless horizon and the feeling of freedom that only a trip out to sea can give. An experience to share, to live Kribi differently."
+    "fr": "Embarquez pour une excursion en mer et découvrez le littoral de Kribi sous un autre angle, dans une ambiance de détente et d’évasion.",
+    "en": "Set off on a sea excursion and see the Kribi coastline from a new angle, in a relaxed, getaway atmosphere."
   },
   "images": [
     {
@@ -50,11 +50,6 @@
       }
     }
   ],
-  "pricing": {
-    "kind": "fixed",
-    "amount": 150000,
-    "unit": "per_hour"
-  },
   "quantity": {
     "dimensions": [
       {
@@ -68,8 +63,24 @@
   "conditions": {
     "included": [
       {
-        "fr": "Le bateau de croisière",
-        "en": "The cruise boat"
+        "fr": "Mise à disposition du bateau",
+        "en": "Boat provided"
+      },
+      {
+        "fr": "Équipage",
+        "en": "Crew"
+      },
+      {
+        "fr": "Gilets de sauvetage",
+        "en": "Life jackets"
+      },
+      {
+        "fr": "Briefing de sécurité",
+        "en": "Safety briefing"
+      },
+      {
+        "fr": "Assistance à bord",
+        "en": "Assistance on board"
       }
     ],
     "excluded": [
@@ -85,5 +96,47 @@
       }
     ]
   },
-  "order": 80
+  "order": 80,
+  "tiers": [
+    {
+      "id": "par-personne",
+      "label": {
+        "fr": "Par personne",
+        "en": "Per person"
+      },
+      "pricing": {
+        "kind": "fixed",
+        "amount": 25000,
+        "unit": "per_person"
+      },
+      "quantity": {
+        "dimensions": [
+          {
+            "kind": "persons",
+            "min": 1,
+            "max": 20,
+            "default": 2
+          },
+          {
+            "kind": "hours",
+            "min": 1,
+            "max": 8,
+            "default": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "privatise",
+      "label": {
+        "fr": "Bateau privatisé",
+        "en": "Private boat"
+      },
+      "pricing": {
+        "kind": "fixed",
+        "amount": 150000,
+        "unit": "per_hour"
+      }
+    }
+  ]
 }

@@ -10,8 +10,8 @@
     "en": "Batanga heritage and culture, at the museum"
   },
   "description": {
-    "fr": "Visite du Musée d'art de Grand Batanga (Luma) pour découvrir des éléments du patrimoine et de la culture Batanga.",
-    "en": "Visit the Grand Batanga Art Museum (Luma) to discover the heritage and culture of the Batanga people."
+    "fr": "Découvrez l’univers artistique et culturel de Kribi à travers une visite du musée et une exploration de ses collections.",
+    "en": "Discover the artistic and cultural world of Kribi through a visit of the museum and its collections."
   },
   "images": [
     {
@@ -66,8 +66,12 @@
   "conditions": {
     "included": [
       {
-        "fr": "Entrée et visite, selon les conditions du musée",
-        "en": "Entry and visit, according to the museum's conditions"
+        "fr": "Accès au musée",
+        "en": "Museum entry"
+      },
+      {
+        "fr": "Visite guidée",
+        "en": "Guided tour"
       }
     ],
     "excluded": [
