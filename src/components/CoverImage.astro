@@ -71,13 +71,14 @@ const style =
     data-contained={contained ? '' : undefined}
   />
   {contained && (
+    /* Fond flou : 64 px suffisent, le flou efface le détail. Il pèse presque rien et ne passe plus
+       pour l'élément principal de la page (Lighthouse, page Mayi : LCP de 4,1 s, 2026-11-29). */
     <Image
       src={src}
       alt=""
       aria-hidden="true"
-      widths={widths}
-      quality={quality}
-      sizes={sizes}
+      width={64}
+      quality={50}
       loading={loading}
       class="absolute inset-0 z-0 h-full w-full scale-110 object-cover blur-xl brightness-75"
       data-backdrop

@@ -51,9 +51,9 @@ const several = images.length > 1;
             src={image.src}
             alt={image.alt}
             focus={image.focus}
-            widths={[480, 960]}
+            widths={[480, 720, 960]}
             quality={65}
-            sizes="(min-width: 64rem) 50vw, 100vw"
+            sizes="(min-width: 64rem) 50vw, calc(100vw - 2rem)"
             loading={index === 0 ? 'eager' : 'lazy'}
             fetchpriority={index === 0 ? 'high' : 'auto'}
             class="relative aspect-4/3 w-full"
