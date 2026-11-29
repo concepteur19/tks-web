@@ -15,11 +15,12 @@
   },
   "images": [
     {
-      "src": "../../assets/photos/experiences/chutes-de-la-lobe-2.jpg",
+      "src": "../../assets/photos/experiences/chutes-de-la-lobe-9.jpg",
       "alt": {
-        "fr": "Les chutes de la Lobé dévalent les rochers dans le fleuve",
-        "en": "The Lobé Falls pouring over the rocks into the river"
-      }
+        "fr": "Une visiteuse debout sur une pirogue, les chutes de la Lobé au loin",
+        "en": "A visitor standing on a canoe, the Lobé Falls in the distance"
+      },
+      "focus": "50% 35%"
     }
   ],
   "pricing": {
