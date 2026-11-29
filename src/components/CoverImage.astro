@@ -1,9 +1,10 @@
 ---
 /**
- * Photo de présentation dans un cadre fixe (galerie, cartes, formules). Une photo verticale sans
- * cadrage choisi s'affiche entière, sur un fond flou tiré d'elle-même, au lieu d'être agrandie et
- * recadrée (retours du 2026-10-27, étendus aux cartes le 2026-11-29). Même fichier, même jeu
- * d'images : le fond flou ne coûte aucun téléchargement de plus.
+ * Photo dans un cadre fixe (galerie, cartes, formules), recadrée pour le remplir. Avec
+ * `wholePortrait` (galerie des fiches, retours du 2026-10-27), une photo verticale sans cadrage
+ * choisi s'affiche entière, sur un fond flou tiré d'elle-même. Franck a préféré garder le
+ * recadrage sur les cartes (2026-11-29). Même fichier, même jeu d'images : le fond flou ne coûte
+ * aucun téléchargement de plus.
  */
 import type { ImageMetadata } from 'astro';
 import { Image } from 'astro:assets';
@@ -24,6 +25,8 @@ interface Props {
   imageClass?: string;
   /** Nom de transition de la photo nette, partagé entre une carte et sa fiche (009). */
   transitionName?: string | undefined;
+  /** Photo verticale entière sur fond flou plutôt que recadrée (galerie des fiches). */
+  wholePortrait?: boolean;
 }
 
 const {
@@ -38,8 +41,9 @@ const {
   class: frameClass,
   imageClass,
   transitionName,
+  wholePortrait = false,
 } = Astro.props;
-const contained = !focus && src.height > src.width;
+const contained = wholePortrait && !focus && src.height > src.width;
 const style =
   [
     transitionName ? `view-transition-name: ${transitionName}` : '',

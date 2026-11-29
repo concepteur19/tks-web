@@ -45,13 +45,13 @@ export function universePaths(): string[] {
     });
 }
 
-/** Fiches de parcours publiés, dans les deux langues (010). */
+/** Fiches de parcours (010) et de formules (2026-11-29) publiés, dans les deux langues. */
 export function tourPaths(): string[] {
   return readdirSync('src/content/services')
     .filter((file) => file.endsWith('.json'))
     .filter((file) => {
       const data = JSON.parse(readFileSync(`src/content/services/${file}`, 'utf8'));
-      return data.section === 'parcours' && data.availability !== 'disabled';
+      return ['parcours', 'formule'].includes(data.section) && data.availability !== 'disabled';
     })
     .flatMap((file) => {
       const id = file.slice(0, -'.json'.length);

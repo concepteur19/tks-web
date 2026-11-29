@@ -45,8 +45,9 @@ const several = images.length > 1;
           data-lightbox-open
           aria-label={`${openLabel} : ${image.alt}`}
         >
-          {/* Photo verticale entière sur fond flou, comme sur les cartes (CoverImage). */}
+          {/* Photo verticale entière sur fond flou (retours du 2026-10-27). */}
           <CoverImage
+            wholePortrait
             src={image.src}
             alt={image.alt}
             focus={image.focus}

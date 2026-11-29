@@ -21,9 +21,18 @@ type Props = {
   /** Adresse absolue de la fiche, reprise dans le message. */
   url: string;
   whatsappNumber: string;
+  /** Fiche d'une formule (2026-11-29) : « Personnaliser cette formule ». */
+  kind?: 'tour' | 'package';
 };
 
-export default function TourActions({ service, locale, title, url, whatsappNumber }: Props) {
+export default function TourActions({
+  service,
+  locale,
+  title,
+  url,
+  whatsappNumber,
+  kind = 'tour',
+}: Props) {
   const line = defaultLine(service, $selection.get().stay.travelers);
   const persons = quantityRuleOf(service).dimensions.find(
     (dimension) => dimension.kind === 'persons',
@@ -33,7 +42,7 @@ export default function TourActions({ service, locale, title, url, whatsappNumbe
   const label = t(locale, 'detail.dimension.persons');
   const href = buildWhatsAppUrl(
     whatsappNumber,
-    buildTourRequestMessage({ title, persons: count, url, locale }),
+    buildTourRequestMessage({ title, persons: count, url, locale, kind }),
   );
   return (
     <div class="space-y-4" data-testid="tour-actions">
@@ -66,7 +75,7 @@ export default function TourActions({ service, locale, title, url, whatsappNumbe
           rel="noopener noreferrer"
           class="press border-border text-fg inline-flex min-h-12 items-center justify-center rounded-md border px-5 font-semibold"
         >
-          {t(locale, 'packages.customise')}
+          {t(locale, kind === 'package' ? 'packages.customisePack' : 'packages.customise')}
         </a>
       </div>
     </div>

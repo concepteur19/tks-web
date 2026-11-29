@@ -47,7 +47,7 @@ export const fr = {
   'home.accommodation.intro': 'Dites-nous votre budget, nous trouvons le logement.',
   'home.accommodation.cta': 'Voir tous les hébergements',
   'home.packages.title': 'Des séjours déjà composés',
-  'home.packages.cta': 'Voir les 4 formules',
+  'home.packages.cta': 'Voir toutes les formules',
   'home.mobility.title': 'Mobilité & transport',
   'home.mobility.text': 'Location, transferts et chauffeur privé pour compléter votre séjour',
   'home.mobility.cta': 'Voir la mobilité',
@@ -116,6 +116,26 @@ export const fr = {
   'packages.tours.note':
     'Prix de départ par personne : il dépend du groupe, des étapes et de la saison.',
   'packages.customise': 'Personnaliser ce parcours',
+  'packages.customisePack': 'Personnaliser cette formule',
+  'packages.customisePackMessage':
+    'Bonjour Kibreeze, je souhaite personnaliser la formule « {title} » pour {persons} personnes. {url}',
+  'packages.included': 'Activités incluses',
+  'packages.lobe.title': 'Packs Chutes de la Lobé',
+  'packages.lobe.intro':
+    'La visite guidée des chutes de la Lobé en pirogue, associée aux activités de votre choix : quatre familles de packs pour vivre le site à votre rythme.',
+  'packages.lobe.prices': 'Tarifs par personne. Les packs sans tarif affiché sont sur devis.',
+  'packages.family.escapades.title': 'Kibreeze Escapades',
+  'packages.family.escapades.intro':
+    'Les chutes en pirogue, puis une balade à cheval, un tour en quad, ou les deux : l’essentiel du site dans une sortie simple et dépaysante.',
+  'packages.family.aventure-plus.title': 'Kibreeze Aventure+',
+  'packages.family.aventure-plus.intro':
+    'Les chutes en pirogue et en bateau, avec le quad, le jet-ski ou les deux, pour ceux qui veulent bouger davantage.',
+  'packages.family.horizons.title': 'Kibreeze Horizons',
+  'packages.family.horizons.intro':
+    'Les chutes et la rencontre du village Bagyeli, avec le quad, le bateau ou le jet-ski : nature, sensations et découverte culturelle.',
+  'packages.family.adrenaline.title': 'Kibreeze Adrénaline',
+  'packages.family.adrenaline.intro':
+    'Les chutes, le bateau, le jet-ski et la glisse tractée : la formule la plus intense, pour les amateurs de sensations fortes.',
   'packages.activities.title': "Formules d'activités",
   'packages.base': 'Tous nos forfaits sont calculés sur une base de 2 personnes.',
   'packages.groups.title': "Groupes jusqu'à 8 personnes sur demande",

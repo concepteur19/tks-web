@@ -7,8 +7,8 @@ const cards = (page: Page) => page.getByTestId('experience-card');
 test('chaque univers publie les prestations du cahier', async ({ page }) => {
   for (const [path, count] of [
     ['/experiences/visites', 9],
-    // 14 depuis les jeux de plage (retours de novembre 2026).
-    ['/experiences/activites', 14],
+    // 15 depuis les jeux de plage et la bulle tractée (retours de novembre 2026).
+    ['/experiences/activites', 15],
     // 11 plats depuis l'Ebanjea (010).
     ['/experiences/specialites-culinaires', 11],
   ] as const) {

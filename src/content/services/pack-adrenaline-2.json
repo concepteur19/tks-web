@@ -1,0 +1,59 @@
+{
+  "title": {
+    "fr": "Adrénaline 2",
+    "en": "Adrénaline 2"
+  },
+  "section": "formule",
+  "packFamily": "adrenaline",
+  "shortDescription": {
+    "fr": "La visite guidée des chutes de la Lobé en pirogue, une excursion en bateau, le jet-ski et la bulle tractée",
+    "en": "A guided visit of the Lobé Falls by dugout canoe, a boat excursion, jet skiing and a towed bubble ride"
+  },
+  "description": {
+    "fr": "La visite guidée des chutes de la Lobé en pirogue, une excursion en bateau, le jet-ski et la bulle tractée. Un pack des chutes de la Lobé, au tarif par personne, ajustable avec nous.",
+    "en": "A guided visit of the Lobé Falls by dugout canoe, a boat excursion, jet skiing and a towed bubble ride. A Lobé Falls pack, priced per person, which we can adjust with you."
+  },
+  "images": [
+    {
+      "src": "../../assets/photos/experiences/bouee-tractee-2.jpg",
+      "alt": {
+        "fr": "Des passagers sur une bouée banane, en mer",
+        "en": "Riders on a banana boat at sea"
+      }
+    }
+  ],
+  "pricing": {
+    "kind": "fixed",
+    "amount": 45000,
+    "unit": "per_person"
+  },
+  "quantity": {
+    "dimensions": [
+      {
+        "kind": "persons",
+        "min": 1,
+        "max": 20,
+        "default": 2
+      }
+    ]
+  },
+  "serviceIds": [
+    {
+      "serviceId": "chutes-de-la-lobe",
+      "label": {
+        "fr": "Visite guidée des chutes de la Lobé en pirogue",
+        "en": "Guided visit of the Lobé Falls by dugout canoe"
+      }
+    },
+    {
+      "serviceId": "chutes-de-la-lobe",
+      "label": {
+        "fr": "Excursion en bateau",
+        "en": "Boat excursion"
+      }
+    },
+    "jet-ski",
+    "bulle-tractee"
+  ],
+  "order": 220
+}

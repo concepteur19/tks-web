@@ -1,4 +1,7 @@
-/** Message « Personnaliser ce parcours » (010, FR-009) : parcours, nombre de personnes, adresse. */
+/**
+ * Message « Personnaliser ce parcours » (010, FR-009) ou « cette formule » (2026-11-29) :
+ * titre, nombre de personnes, adresse.
+ */
 import { t } from '../../i18n/t.ts';
 import type { Locale } from '../../i18n/types.ts';
 
@@ -7,11 +10,14 @@ export function buildTourRequestMessage({
   persons,
   url,
   locale,
+  kind = 'tour',
 }: {
   title: string;
   persons: number;
   url: string;
   locale: Locale;
+  kind?: 'tour' | 'package';
 }): string {
-  return t(locale, 'packages.customiseMessage', { title, persons, url });
+  const key = kind === 'package' ? 'packages.customisePackMessage' : 'packages.customiseMessage';
+  return t(locale, key, { title, persons, url });
 }

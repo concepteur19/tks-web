@@ -67,6 +67,17 @@ test('fiche des chutes : pirogue ou chaloupe, au choix', async ({ page }) => {
   );
   expect(price).toContain('Pirogue 5 000 FCFA / personne');
   expect(price).toContain('Chaloupe 10 000 FCFA / personne');
+  // Groupe de 8 en chaloupe, à 65 000 (vocal de Franck du 2026-11-29).
+  expect(price).toContain('Chaloupe, groupe de 8 65 000 FCFA');
+});
+
+test('fiche de la bulle tractée : sur devis, photo à venir', async ({ page }) => {
+  await page.goto('/experiences/bulle-tractee');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Bulle tractée');
+  await expect(page.getByTestId('price-block').filter({ visible: true })).toContainText(
+    'Sur devis',
+  );
+  await expect(page.getByTestId('gallery')).toContainText('Photo à venir');
 });
 
 test('fiche des chutes : ni minimum ni mention dégressive', async ({ page }) => {

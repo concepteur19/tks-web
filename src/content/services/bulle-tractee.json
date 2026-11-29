@@ -1,0 +1,62 @@
+{
+  "title": {
+    "fr": "Bulle tractée",
+    "en": "Towed bubble"
+  },
+  "section": "experience",
+  "categoryId": "activites",
+  "shortDescription": {
+    "fr": "Les sensations de la glisse, à l’abri d’une bulle",
+    "en": "The thrill of gliding, inside a bubble"
+  },
+  "description": {
+    "fr": "Installez-vous dans une bulle gonflable tractée sur l’eau et vivez une sortie pleine de sensations sur les eaux de Kribi. Les modalités et le tarif sont à confirmer : demandez-nous les détails.",
+    "en": "Settle into an inflatable bubble towed across the water for a thrilling ride on the waters of Kribi. Details and price are to be confirmed: ask us."
+  },
+  "images": [
+    {
+      "src": "../../assets/photos/experiences/bouee-tractee-2.jpg",
+      "alt": {
+        "fr": "Des passagers sur une bouée banane, en mer",
+        "en": "Riders on a banana boat at sea"
+      },
+      "upcoming": true
+    }
+  ],
+  "pricing": {
+    "kind": "quote"
+  },
+  "quantity": {
+    "dimensions": [
+      {
+        "kind": "persons",
+        "min": 1,
+        "max": 20,
+        "default": 2
+      }
+    ]
+  },
+  "order": 135,
+  "conditions": {
+    "included": [
+      {
+        "fr": "Bateau tracteur et pilote",
+        "en": "Towing boat and driver"
+      },
+      {
+        "fr": "Gilet de sauvetage",
+        "en": "Life jacket"
+      },
+      {
+        "fr": "Encadrement et briefing de sécurité",
+        "en": "Supervision and safety briefing"
+      }
+    ],
+    "excluded": [
+      {
+        "fr": "Transport",
+        "en": "Transport"
+      }
+    ]
+  }
+}

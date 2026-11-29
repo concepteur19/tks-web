@@ -122,6 +122,29 @@
         "amount": 10000,
         "unit": "per_person"
       }
+    },
+    {
+      "id": "groupe-de-8",
+      "label": {
+        "fr": "Chaloupe, groupe de 8",
+        "en": "Motor launch, group of 8"
+      },
+      "pricing": {
+        "kind": "fixed",
+        "amount": 65000,
+        "unit": "per_group",
+        "maxCapacity": 8
+      },
+      "quantity": {
+        "dimensions": [
+          {
+            "kind": "persons",
+            "min": 1,
+            "max": 20,
+            "default": 8
+          }
+        ]
+      }
     }
   ]
 }

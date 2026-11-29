@@ -1,0 +1,50 @@
+{
+  "title": {
+    "fr": "Escapades 3",
+    "en": "Escapades 3"
+  },
+  "section": "formule",
+  "packFamily": "escapades",
+  "shortDescription": {
+    "fr": "La visite guidée des chutes de la Lobé en pirogue, le quad et une balade à cheval",
+    "en": "A guided visit of the Lobé Falls by dugout canoe, a quad ride and a horse ride"
+  },
+  "description": {
+    "fr": "La visite guidée des chutes de la Lobé en pirogue, le quad et une balade à cheval. Un pack des chutes de la Lobé, sur devis en attendant son tarif, ajustable avec nous.",
+    "en": "A guided visit of the Lobé Falls by dugout canoe, a quad ride and a horse ride. A Lobé Falls pack, on request until its price is set, which we can adjust with you."
+  },
+  "images": [
+    {
+      "src": "../../assets/photos/experiences/chutes-de-la-lobe-2.jpg",
+      "alt": {
+        "fr": "Les chutes de la Lobé dévalent les rochers dans le fleuve",
+        "en": "The Lobé Falls pouring over the rocks into the river"
+      }
+    }
+  ],
+  "pricing": {
+    "kind": "quote"
+  },
+  "quantity": {
+    "dimensions": [
+      {
+        "kind": "persons",
+        "min": 1,
+        "max": 20,
+        "default": 2
+      }
+    ]
+  },
+  "serviceIds": [
+    {
+      "serviceId": "chutes-de-la-lobe",
+      "label": {
+        "fr": "Visite guidée des chutes de la Lobé en pirogue",
+        "en": "Guided visit of the Lobé Falls by dugout canoe"
+      }
+    },
+    "quad",
+    "balade-a-cheval"
+  ],
+  "order": 130
+}
