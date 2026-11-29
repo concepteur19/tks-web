@@ -1,10 +1,10 @@
 ---
-import { Image } from 'astro:assets';
 import { cardPrice } from '../../features/estimation/cardPrice.ts';
 import { localize, t } from '../../i18n/t.ts';
 import type { Locale } from '../../i18n/types.ts';
 import { getFeatured } from '../../lib/catalog.ts';
 import Price from '../Price.astro';
+import CoverImage from '../CoverImage.astro';
 import QuickAdd from '../../features/selection/QuickAdd.tsx';
 import { getPageCatalog } from '../../lib/pageCatalog.ts';
 import SmartLink from '../SmartLink.astro';
@@ -42,14 +42,16 @@ const islandCatalog = await getPageCatalog();
               hideIcon
             >
               {image && (
-                <Image
+                <CoverImage
                   src={image.src}
                   alt={localize(image.alt, locale)}
+                  focus={image.focus}
                   widths={[320, 560]}
                   quality={70}
                   sizes="(min-width: 64rem) 25vw, 17.5rem"
-                  class="media-zoom aspect-4/3 w-full object-cover"
-                  style={`view-transition-name: exp-${service.id}${image.focus ? `; object-position: ${image.focus}` : ''}`}
+                  class="relative aspect-4/3 w-full"
+                  imageClass="media-zoom"
+                  transitionName={`exp-${service.id}`}
                 />
               )}
               <span class="flex flex-1 flex-col gap-2 px-4 pt-4">

@@ -1,0 +1,73 @@
+{
+  "title": {
+    "fr": "Au cœur des traditions",
+    "en": "At the heart of traditions"
+  },
+  "section": "parcours",
+  "tourGroup": "culture-decouverte",
+  "shortDescription": {
+    "fr": "La ville, le village Bagyeli, la danse et le feu de camp",
+    "en": "The town, Bagyeli village, dance and a campfire"
+  },
+  "description": {
+    "fr": "Un tour de la ville, puis la rencontre de la communauté Bagyeli, une danse et une soirée autour du feu de camp : une immersion dans les traditions qui font l’identité de Kribi.",
+    "en": "A tour of the town, then a meeting with the Bagyeli community, a dance and an evening around the campfire: an immersion in the traditions that shape Kribi’s identity."
+  },
+  "images": [
+    {
+      "src": "../../assets/photos/experiences/campement-bagyeli-4.jpg",
+      "alt": {
+        "fr": "Un couple bagyeli en forêt, elle avec une hotte tressée, lui avec un filet de chasse",
+        "en": "A Bagyeli couple in the forest, she with a woven basket, he with a hunting net"
+      }
+    }
+  ],
+  "pricing": {
+    "kind": "fixed",
+    "amount": 35000,
+    "unit": "per_person"
+  },
+  "quantity": {
+    "dimensions": [
+      {
+        "kind": "persons",
+        "min": 1,
+        "max": 20,
+        "default": 2
+      }
+    ]
+  },
+  "steps": [
+    {
+      "label": {
+        "fr": "City Tour",
+        "en": "City tour"
+      }
+    },
+    {
+      "label": {
+        "fr": "Visite du village Bagyeli",
+        "en": "Bagyeli village visit"
+      },
+      "serviceId": "campement-bagyeli"
+    },
+    {
+      "label": {
+        "fr": "Danse artisanale",
+        "en": "Traditional dance"
+      }
+    },
+    {
+      "label": {
+        "fr": "Feu de camp",
+        "en": "Campfire"
+      },
+      "serviceId": "feu-de-plage"
+    }
+  ],
+  "location": {
+    "fr": "Départ à convenir avec vous",
+    "en": "Departure to be agreed with you"
+  },
+  "order": 20
+}

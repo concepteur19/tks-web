@@ -4,7 +4,6 @@
  * ajout pleine largeur. Une formule est une ligne unique du séjour.
  */
 import type { CollectionEntry } from 'astro:content';
-import { Image } from 'astro:assets';
 import { cardPrice } from '../../features/estimation/cardPrice.ts';
 import QuickAdd from '../../features/selection/QuickAdd.tsx';
 import { getRoutePath } from '../../i18n/routes.ts';
@@ -15,6 +14,7 @@ import { env } from '../../lib/env.ts';
 import { getPageCatalog } from '../../lib/pageCatalog.ts';
 import { buildWhatsAppUrl } from '../../lib/seo.ts';
 import Icon from '../Icon.astro';
+import CoverImage from '../CoverImage.astro';
 import IllustrativeTag from '../experiences/IllustrativeTag.astro';
 import Price from '../Price.astro';
 import { imageTag } from '../../lib/imageTag.ts';
@@ -73,14 +73,14 @@ const requestHref = buildWhatsAppUrl(
 >
   {image && (
     <div class="relative aspect-16/9 w-full overflow-hidden bg-bg-muted">
-      <Image
+      <CoverImage
         src={image.src}
-        style={image.focus ? `object-position: ${image.focus}` : undefined}
         alt={localize(image.alt, locale)}
+        focus={image.focus}
         widths={[400, 720]}
         quality={70}
         sizes="(min-width: 64rem) 33vw, 100vw"
-        class="absolute inset-0 h-full w-full object-cover"
+        class="absolute inset-0"
       />
       {imageTag(image, locale) && <IllustrativeTag label={imageTag(image, locale)!} />}
       {data.badge && (

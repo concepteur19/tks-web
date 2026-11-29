@@ -1,0 +1,66 @@
+{
+  "title": {
+    "fr": "L’âme des pêcheurs",
+    "en": "The soul of the fishermen"
+  },
+  "section": "parcours",
+  "tourGroup": "culture-decouverte",
+  "shortDescription": {
+    "fr": "Le village des pêcheurs, la pêche artisanale et le feu de camp",
+    "en": "The fishing village, traditional fishing and a campfire"
+  },
+  "description": {
+    "fr": "Découvrez le village des pêcheurs, partagez une sortie de pêche artisanale, puis terminez la journée autour d’un feu de camp : la vie de ceux qui vivent de la mer, au plus près.",
+    "en": "Discover the fishing village, join a traditional fishing trip, then end the day around a campfire: the life of those who live from the sea, up close."
+  },
+  "images": [
+    {
+      "src": "../../assets/photos/experiences/debarcadere-de-mboa-manga.jpg",
+      "alt": {
+        "fr": "Des pirogues de pêcheurs alignées au débarcadère, sous un ciel bleu",
+        "en": "Fishing canoes lined up at the landing stage, under a blue sky"
+      }
+    }
+  ],
+  "pricing": {
+    "kind": "fixed",
+    "amount": 55000,
+    "unit": "per_person"
+  },
+  "quantity": {
+    "dimensions": [
+      {
+        "kind": "persons",
+        "min": 1,
+        "max": 20,
+        "default": 2
+      }
+    ]
+  },
+  "steps": [
+    {
+      "label": {
+        "fr": "Découverte du village des pêcheurs",
+        "en": "Fishing village discovery"
+      }
+    },
+    {
+      "label": {
+        "fr": "Pêche artisanale",
+        "en": "Traditional fishing"
+      }
+    },
+    {
+      "label": {
+        "fr": "Feu de camp",
+        "en": "Campfire"
+      },
+      "serviceId": "feu-de-plage"
+    }
+  ],
+  "location": {
+    "fr": "Départ à convenir avec vous",
+    "en": "Departure to be agreed with you"
+  },
+  "order": 30
+}

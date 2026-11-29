@@ -110,6 +110,9 @@ export const fr = {
     'Parcours de visite et formules d’activités à Kribi, déjà composés et ajustables avec Kibreeze.',
   'packages.bannerAlt': 'Une pirogue sur la Lobé, entre forêt et reflets',
   'packages.tours.title': 'Parcours de visite',
+  'packages.group.culture-decouverte.title': 'Culture & Découverte',
+  'packages.group.culture-decouverte.intro':
+    'Kribi ne se résume pas à ses plages. C’est aussi une histoire, des traditions et des communautés qui méritent d’être découvertes.\n\nCes trois expériences vous invitent à explorer différentes facettes de son identité.\n\nUne autre manière de voyager : prendre le temps de comprendre le territoire et ceux qui le font vivre.',
   'packages.tours.note':
     'Prix de départ par personne : il dépend du groupe, des étapes et de la saison.',
   'packages.customise': 'Personnaliser ce parcours',

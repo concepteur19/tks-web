@@ -5,6 +5,7 @@
  */
 import type { ImageMetadata } from 'astro';
 import { Image } from 'astro:assets';
+import CoverImage from '../CoverImage.astro';
 import IllustrativeTag from './IllustrativeTag.astro';
 
 interface Props {
@@ -24,18 +25,7 @@ interface Props {
 }
 
 const { images, thumbnailsLabel, transitionName, openLabel, closeLabel } = Astro.props;
-const styleOf = (index: number, focus: string | undefined) =>
-  [
-    index === 0 && transitionName ? `view-transition-name: ${transitionName}` : '',
-    focus ? `object-position: ${focus}` : '',
-  ]
-    .filter(Boolean)
-    .join('; ') || undefined;
 const several = images.length > 1;
-// Photo verticale sans cadrage choisi (retours du 2026-10-27) : entière dans le cadre 4:3, sur un
-// fond flou tiré d'elle-même, plutôt qu'agrandie et recadrée. Même jeu d'images : un seul fichier.
-const contained = (image: Props['images'][number]) =>
-  !image.focus && image.src.height > image.src.width;
 ---
 
 <div data-testid="gallery">
@@ -55,33 +45,19 @@ const contained = (image: Props['images'][number]) =>
           data-lightbox-open
           aria-label={`${openLabel} : ${image.alt}`}
         >
-          <Image
+          {/* Photo verticale entière sur fond flou, comme sur les cartes (CoverImage). */}
+          <CoverImage
             src={image.src}
             alt={image.alt}
+            focus={image.focus}
             widths={[480, 960]}
             quality={65}
             sizes="(min-width: 64rem) 50vw, 100vw"
             loading={index === 0 ? 'eager' : 'lazy'}
             fetchpriority={index === 0 ? 'high' : 'auto'}
-            class:list={[
-              'relative z-1 aspect-4/3 w-full',
-              contained(image) ? 'object-contain' : 'object-cover',
-            ]}
-            style={styleOf(index, image.focus)}
+            class="relative aspect-4/3 w-full"
+            transitionName={index === 0 ? transitionName : undefined}
           />
-          {contained(image) && (
-            <Image
-              src={image.src}
-              alt=""
-              aria-hidden="true"
-              widths={[480, 960]}
-              quality={65}
-              sizes="(min-width: 64rem) 50vw, 100vw"
-              loading={index === 0 ? 'eager' : 'lazy'}
-              class="absolute inset-0 z-0 h-full w-full scale-110 object-cover blur-xl brightness-75"
-              data-backdrop
-            />
-          )}
         </a>
         {image.tag && <IllustrativeTag label={image.tag} />}
         {several && (

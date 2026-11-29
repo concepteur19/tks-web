@@ -29,8 +29,11 @@ test.describe('parcours de visite', () => {
   ] as const) {
     test(`six parcours, étapes, prix et mentions (${lang})`, async ({ page }) => {
       await page.goto(path);
-      const cards = page.getByTestId('tour-card');
-      await expect(cards).toHaveCount(6);
+      // Six parcours, puis les trois de Culture & Découverte (2026-11-29).
+      await expect(
+        page.locator('[data-section="tours"] > ul').getByTestId('tour-card'),
+      ).toHaveCount(6);
+      await expect(page.getByTestId('tour-card')).toHaveCount(9);
       const essentiel = page.locator('[id="essentiel-de-kribi"]');
       const text = plain(await essentiel.textContent());
       expect(text).toContain(from);
@@ -102,6 +105,28 @@ test.describe('parcours de visite', () => {
     await expect(link).toHaveAttribute('href', /^https:\/\/wa\.me\//);
     expect(decodedMessage(await link.getAttribute('href'))).toContain("L'Essentiel de Kribi");
     await context.close();
+  });
+
+  test('Culture & Découverte : texte de Franck, trois formules, tarifs fixes', async ({ page }) => {
+    await page.goto('/formules');
+    const group = page.locator('[id="culture-decouverte"]');
+    await expect(group.getByRole('heading', { level: 3 })).toHaveText('Culture & Découverte');
+    await expect(group).toContainText('Kribi ne se résume pas à ses plages.');
+    await expect(group.getByTestId('tour-card')).toHaveCount(3);
+    for (const [id, title, price, steps] of [
+      ['kribi-terre-d-histoire', 'Kribi, terre d’histoire', '30 000 FCFA / personne', 3],
+      ['au-coeur-des-traditions', 'Au cœur des traditions', '35 000 FCFA / personne', 4],
+      ['l-ame-des-pecheurs', 'L’âme des pêcheurs', '55 000 FCFA / personne', 3],
+    ] as const) {
+      const card = group.locator(`[id="${id}"]`);
+      const text = plain(await card.textContent());
+      expect(text).toContain(title);
+      expect(text).toContain(price);
+      expect(text).not.toContain('À partir de');
+      expect(text).not.toContain('Prix de départ');
+      await expect(card.locator('ol li')).toHaveCount(steps);
+      await expect(card.getByRole('button', { name: /^Ajouter à mon séjour/ })).toHaveCount(1);
+    }
   });
 
   test('pas de défilement horizontal à 320 px', async ({ page }) => {

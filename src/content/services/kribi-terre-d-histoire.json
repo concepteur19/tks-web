@@ -1,0 +1,66 @@
+{
+  "title": {
+    "fr": "Kribi, terre d’histoire",
+    "en": "Kribi, a land of history"
+  },
+  "section": "parcours",
+  "tourGroup": "culture-decouverte",
+  "shortDescription": {
+    "fr": "La ville, le Port Autonome et le village Batanga, pour comprendre l’histoire de Kribi",
+    "en": "The town, the Port of Kribi and Batanga village, to understand the history of Kribi"
+  },
+  "description": {
+    "fr": "Un tour de la ville, la visite du Port Autonome de Kribi et la découverte du village Batanga : trois étapes pour comprendre comment Kribi s’est construite, entre traditions côtières et grand port.",
+    "en": "A tour of the town, a visit to the Port of Kribi and a discovery of Batanga village: three stops to understand how Kribi grew, between coastal traditions and a major port."
+  },
+  "images": [
+    {
+      "src": "../../assets/photos/experiences/port-autonome-de-kribi.jpg",
+      "alt": {
+        "fr": "Pirogues de pêcheurs sur la plage, face aux portiques et aux conteneurs du port de Kribi",
+        "en": "Fishing canoes on the beach, facing the cranes and containers of the Port of Kribi"
+      }
+    }
+  ],
+  "pricing": {
+    "kind": "fixed",
+    "amount": 30000,
+    "unit": "per_person"
+  },
+  "quantity": {
+    "dimensions": [
+      {
+        "kind": "persons",
+        "min": 1,
+        "max": 20,
+        "default": 2
+      }
+    ]
+  },
+  "steps": [
+    {
+      "label": {
+        "fr": "City Tour",
+        "en": "City tour"
+      }
+    },
+    {
+      "label": {
+        "fr": "Visite du PAK",
+        "en": "Port of Kribi visit"
+      },
+      "serviceId": "port-autonome-de-kribi"
+    },
+    {
+      "label": {
+        "fr": "Découverte du village Batanga",
+        "en": "Batanga village discovery"
+      }
+    }
+  ],
+  "location": {
+    "fr": "Départ à convenir avec vous",
+    "en": "Departure to be agreed with you"
+  },
+  "order": 10
+}
