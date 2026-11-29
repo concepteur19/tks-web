@@ -397,3 +397,14 @@ Document Word relayé par Zobel : `Elements/retours de franck/Retours kibreeze.d
 - **Un seul prix « à partir de » par type de logement** : « tout le monde met juste à partir ». L'appartement passe à **60 000 FCFA** et ses paliers de 35 000 et 100 000 sont retirés ; le studio passe à **40 000 FCFA**. Chambre (15 000) et villa (150 000) inchangées.
 - **Plus de mention « Exemple de logement à ce budget »** sur les photos : elles ne montrent pas un logement à ce prix (la villa photographiée se loue 600 000 à 650 000 FCFA la nuit), et un client pourrait croire qu'on lui promet ce logement.
 
+
+## 1 decies. Retours de Franck relayés le 2026-11-29 (notes « Kibreeze retours » et catalogue des activités)
+
+Notes de Franck et document « Kibreeze Tours — Catalogue des activités », relayés par Zobel dans la conversation. Choix de Zobel sur les points ambigus.
+
+- **Tarifs** : Chutes de la Lobé en **pirogue 5 000** ou en **chaloupe 10 000 FCFA / personne**, au choix sur la même fiche (les fiches « Excursion en pirogue » et « Excursion en chaloupe » ne changent pas). Village Bagyeli : **individuel 10 000 / personne, couple 25 000, groupe sur devis** (plus de mention « dégressif ») ; le don à la communauté n'est pas compris. Port Autonome **15 000 / personne**. Village Ebodjé **65 000 / personne**. Jet-ski : **session 10 000, 30 minutes 60 000, 60 minutes 100 000** par engin. Bateau de croisière : **nouveau tarif 25 000 / personne / heure**, le bateau privatisé à 150 000 / heure reste proposé ; la « Balade en bateau » du catalogue est cette fiche.
+- **Descriptions et prestations incluses** : celles du catalogue remplacent les textes des 16 activités, y compris les prestations encore « proposées » (quad, bateau, bouée, pique-nique, photo, jeux de plage). Les prix déjà en ligne restent affichés là où le catalogue dit « à définir » : bouée 10 000 / session, feu de camp 50 000 / groupe de 10, séance photo dès 10 000 / personne.
+- **Nouvelle activité** : Jeux de plage, sur devis, avec une photo de plage déjà en ligne.
+- **Carte « Complétez votre expérience » retirée** : plus d'option guide ou maître-nageur sur les fiches ; le catalogue les compte dans le prix des activités.
+- **Formules** : Découverte ajoute le quad ; Évasion **35 000 / 2 personnes** ; Aventure **60 000 / 2 personnes** avec le jacuzzi ; Premium **120 000 / 2 personnes** avec le pique-nique. Parcours : Kribi au fil de l'eau **dès 15 000 / personne**, Kribi & Ebodjé **dès 65 000 / personne**.
+- **En attente** : les nouvelles formules que Franck veut transmettre.

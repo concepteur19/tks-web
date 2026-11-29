@@ -5,12 +5,12 @@
   },
   "section": "formule",
   "shortDescription": {
-    "fr": "La formule la plus complète, avec une sortie en mer en bateau de croisière",
-    "en": "The most complete package, with a cruise boat outing at sea"
+    "fr": "La formule la plus complète, avec une sortie en mer en bateau de croisière et un pique-nique en bord de mer",
+    "en": "The most complete package, with a cruise boat outing at sea and a beach picnic"
   },
   "description": {
-    "fr": "La formule la plus complète, avec une sortie en mer en bateau de croisière. Une formule à prix fixe pour 2 personnes, ajustable avec nous.",
-    "en": "The most complete package, with a cruise boat outing at sea. A fixed-price package for 2 people, which we can adjust with you."
+    "fr": "La formule la plus complète, avec une sortie en mer en bateau de croisière et un pique-nique en bord de mer. Une formule à prix fixe pour 2 personnes, ajustable avec nous.",
+    "en": "The most complete package, with a cruise boat outing at sea and a beach picnic. A fixed-price package for 2 people, which we can adjust with you."
   },
   "images": [
     {
@@ -23,7 +23,7 @@
   ],
   "pricing": {
     "kind": "fixed",
-    "amount": 245000,
+    "amount": 120000,
     "unit": "per_couple"
   },
   "quantity": {
@@ -36,7 +36,8 @@
     "quad",
     ["jet-ski", "kayak"],
     "balade-a-cheval",
-    "jacuzzi-naturel"
+    "jacuzzi-naturel",
+    "pique-nique-en-bord-de-mer"
   ],
   "order": 40,
   "badge": {

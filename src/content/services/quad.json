@@ -10,8 +10,8 @@
     "en": "Off-road adventure"
   },
   "description": {
-    "fr": "Envie de sortir des sentiers battus ? Prenez les commandes d’un quad et laissez-vous porter par l’esprit d’aventure. Entre sensations, liberté et découverte des paysages, vivez une parenthèse dynamique qui donnera du rythme à votre séjour à Kribi.",
-    "en": "Fancy going off the beaten track? Take the controls of a quad bike and let the spirit of adventure carry you. With thrills, freedom and new landscapes, enjoy a lively break that will give your stay in Kribi a real boost."
+    "fr": "Partez à la découverte des paysages de Kribi lors d’une session de conduite en quad, pour une expérience mêlant sensations et exploration.",
+    "en": "Explore the landscapes of Kribi on a quad bike session, an experience that blends thrills and discovery."
   },
   "images": [
     {
@@ -70,8 +70,16 @@
   "conditions": {
     "included": [
       {
-        "fr": "Quad et encadrement",
-        "en": "Quad bike and supervision"
+        "fr": "Mise à disposition du quad",
+        "en": "Quad bike provided"
+      },
+      {
+        "fr": "Encadrement et accompagnement",
+        "en": "Supervision and guidance"
+      },
+      {
+        "fr": "Consignes de sécurité avant le départ",
+        "en": "Safety instructions before setting off"
       }
     ],
     "excluded": [

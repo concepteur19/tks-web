@@ -56,6 +56,11 @@ function tierOf(service: IslandService, tierId: string | undefined) {
   return tierId === undefined ? undefined : service.tiers?.find((tier) => tier.id === tierId);
 }
 
+/** Premier tarif chiffré sans règle de quantité propre : celui d'une ligne enregistrée sans tarif. */
+function legacyTierOf(service: IslandService): string | undefined {
+  return service.tiers?.find((tier) => !tier.quantity && tier.pricing.kind !== 'quote')?.id;
+}
+
 /** Règle de quantité effective : celle du tarif choisi, sinon celle du service. */
 export function quantityRuleOf(service: IslandService, tierId?: string): QuantityRule {
   return tierOf(service, tierId)?.quantity ?? service.quantity;
@@ -311,8 +316,19 @@ export function parseSelection(
     const serviceId = typeof line.serviceId === 'string' ? line.serviceId : undefined;
     if (!serviceId || items.some((item) => item.serviceId === serviceId)) continue;
     const service = catalog.get(serviceId);
-    const tierId = typeof line.tierId === 'string' ? line.tierId : undefined;
-    if (!service || service.isOption || (tierId !== undefined && !tierOf(service, tierId))) {
+    const storedTierId = typeof line.tierId === 'string' ? line.tierId : undefined;
+    if (
+      !service ||
+      service.isOption ||
+      (storedTierId !== undefined && !tierOf(service, storedTierId))
+    ) {
+      purged.push(serviceId);
+      continue;
+    }
+    // Ligne enregistrée avant que la prestation ait des tarifs : elle reprend le tarif qui garde
+    // la règle de quantité de la prestation, donc les mêmes quantités.
+    const tierId = storedTierId ?? legacyTierOf(service);
+    if (service.tiers && tierId === undefined) {
       purged.push(serviceId);
       continue;
     }

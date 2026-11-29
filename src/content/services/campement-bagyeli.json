@@ -10,8 +10,8 @@
     "en": "Meet the people of the forest at the Bagyeli pygmy camp"
   },
   "description": {
-    "fr": "Une visite du campement pygmée Bagyeli, au bord de la Lobé, pour découvrir le mode de vie du peuple de la forêt.",
-    "en": "A visit to the Bagyeli pygmy camp on the banks of the Lobé, to discover the way of life of the people of the forest."
+    "fr": "Partez à la rencontre de la communauté Bagyeli et découvrez son patrimoine culturel, ses traditions et son mode de vie à travers une immersion accompagnée.",
+    "en": "Meet the Bagyeli community and discover its cultural heritage, traditions and way of life through a guided immersion."
   },
   "images": [
     {
@@ -64,16 +64,11 @@
       }
     }
   ],
-  "pricing": {
-    "kind": "from",
-    "amount": 15000,
-    "unit": "per_person"
-  },
   "quantity": {
     "dimensions": [
       {
         "kind": "persons",
-        "min": 2,
+        "min": 1,
         "max": 20,
         "default": 2
       }
@@ -84,19 +79,19 @@
   "conditions": {
     "included": [
       {
-        "fr": "Le fleuve Lobé",
-        "en": "The Lobé River"
+        "fr": "Visite guidée de la communauté",
+        "en": "Guided visit of the community"
       },
       {
-        "fr": "Le campement",
-        "en": "The camp"
-      },
-      {
-        "fr": "Le pont Lobé",
-        "en": "The Lobé bridge"
+        "fr": "Un guide qui fait aussi office de traducteur",
+        "en": "A guide who also acts as interpreter"
       }
     ],
     "excluded": [
+      {
+        "fr": "Le don à la communauté, remis directement à la communauté",
+        "en": "The donation to the community, handed directly to the community"
+      },
       {
         "fr": "Transport et dépenses personnelles",
         "en": "Transport and personal expenses"
@@ -113,5 +108,53 @@
     "fr": "Fleuve Lobé",
     "en": "Lobé River"
   },
-  "degressive": true
+  "tiers": [
+    {
+      "id": "individuel",
+      "label": {
+        "fr": "Individuel",
+        "en": "Individual"
+      },
+      "pricing": {
+        "kind": "fixed",
+        "amount": 10000,
+        "unit": "per_person"
+      }
+    },
+    {
+      "id": "couple",
+      "label": {
+        "fr": "Couple",
+        "en": "Couple"
+      },
+      "pricing": {
+        "kind": "fixed",
+        "amount": 25000,
+        "unit": "per_couple"
+      },
+      "quantity": {
+        "dimensions": []
+      }
+    },
+    {
+      "id": "groupe",
+      "label": {
+        "fr": "Groupe",
+        "en": "Group"
+      },
+      "pricing": {
+        "kind": "quote"
+      },
+      "quantity": {
+        "dimensions": [
+          {
+            "kind": "persons",
+            "min": 3,
+            "max": 50,
+            "default": 6
+          }
+        ]
+      }
+    }
+  ]
 }

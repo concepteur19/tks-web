@@ -10,8 +10,8 @@
     "en": "One of the few waterfalls in the world that flow straight into the ocean"
   },
   "description": {
-    "fr": "Visite guidée des chutes de la Lobé, là où la rivière se jette dans l'océan Atlantique, à quelques minutes de Kribi.",
-    "en": "A guided visit to the Lobé Falls, where the river pours into the Atlantic Ocean, a few minutes from Kribi."
+    "fr": "Découvrez les célèbres chutes de la Lobé lors d’une balade en pirogue ou en chaloupe. Profitez d’une expérience authentique au fil de l’eau et admirez ce site naturel exceptionnel, accompagnés de professionnels.",
+    "en": "Discover the famous Lobé Falls on a dugout canoe or motor launch ride. Enjoy an authentic experience on the water and admire this exceptional natural site, accompanied by professionals."
   },
   "images": [
     {
@@ -50,11 +50,6 @@
       }
     }
   ],
-  "pricing": {
-    "kind": "fixed",
-    "amount": 5000,
-    "unit": "per_person"
-  },
   "quantity": {
     "dimensions": [
       {
@@ -70,8 +65,20 @@
   "conditions": {
     "included": [
       {
-        "fr": "Visite des chutes",
-        "en": "Visit of the falls"
+        "fr": "Balade en pirogue ou en chaloupe, selon le tarif choisi",
+        "en": "Dugout canoe or motor launch ride, depending on the rate chosen"
+      },
+      {
+        "fr": "Guide accompagnateur",
+        "en": "Accompanying guide"
+      },
+      {
+        "fr": "Équipement de sécurité (bouée)",
+        "en": "Safety equipment (buoy)"
+      },
+      {
+        "fr": "Assistance d’un maître-nageur",
+        "en": "A lifeguard on hand"
       }
     ],
     "excluded": [
@@ -90,5 +97,31 @@
   "location": {
     "fr": "Chutes de la Lobé",
     "en": "Lobé Falls"
-  }
+  },
+  "tiers": [
+    {
+      "id": "pirogue",
+      "label": {
+        "fr": "Pirogue",
+        "en": "Dugout canoe"
+      },
+      "pricing": {
+        "kind": "fixed",
+        "amount": 5000,
+        "unit": "per_person"
+      }
+    },
+    {
+      "id": "chaloupe",
+      "label": {
+        "fr": "Chaloupe",
+        "en": "Motor launch"
+      },
+      "pricing": {
+        "kind": "fixed",
+        "amount": 10000,
+        "unit": "per_person"
+      }
+    }
+  ]
 }

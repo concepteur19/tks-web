@@ -1,0 +1,65 @@
+{
+  "title": {
+    "fr": "Jeux de plage",
+    "en": "Beach games"
+  },
+  "section": "experience",
+  "categoryId": "activites",
+  "shortDescription": {
+    "fr": "Défis et rires sur le sable",
+    "en": "Challenges and laughter on the sand"
+  },
+  "description": {
+    "fr": "Profitez d’activités ludiques et sportives sur le sable à travers des jeux collectifs, des défis et des moments de compétition dans une ambiance conviviale.",
+    "en": "Enjoy fun, sporty activities on the sand with team games, challenges and friendly competition."
+  },
+  "images": [
+    {
+      "src": "../../assets/photos/experiences/plage-de-batanga.jpg",
+      "alt": {
+        "fr": "Une plage de sable de Kribi au bord de l’océan",
+        "en": "A sandy Kribi beach by the ocean"
+      }
+    }
+  ],
+  "pricing": {
+    "kind": "quote"
+  },
+  "quantity": {
+    "dimensions": [
+      {
+        "kind": "persons",
+        "min": 2,
+        "max": 50,
+        "default": 6
+      }
+    ]
+  },
+  "order": 125,
+  "conditions": {
+    "included": [
+      {
+        "fr": "Organisation des jeux et activités",
+        "en": "Games and activities organised"
+      },
+      {
+        "fr": "Mise à disposition du matériel nécessaire",
+        "en": "All necessary equipment provided"
+      },
+      {
+        "fr": "Préparation des espaces de jeu",
+        "en": "Play areas prepared"
+      },
+      {
+        "fr": "Encadrement et animation des activités",
+        "en": "Activities supervised and hosted"
+      }
+    ],
+    "excluded": [
+      {
+        "fr": "Transport",
+        "en": "Transport"
+      }
+    ]
+  }
+}

@@ -10,8 +10,8 @@
     "en": "Take your Kribi memories home"
   },
   "description": {
-    "fr": "Un coucher de soleil, une escapade en amoureux, des vacances en famille ou un moment entre amis : chaque instant mérite d’être immortalisé. Profitez d’une séance photo pour transformer votre passage à Kribi en souvenirs que vous aurez plaisir à revivre et à partager.",
-    "en": "A sunset, a romantic getaway, a family holiday or time with friends: every moment deserves to be captured. Book a photo shoot to turn your time in Kribi into memories you will love to relive and share."
+    "fr": "Immortalisez les meilleurs moments de votre séjour grâce à une prestation photographique dans les paysages et les décors naturels de Kribi.",
+    "en": "Capture the best moments of your stay with a photo shoot in Kribi’s landscapes and natural settings."
   },
   "images": [
     {
@@ -62,8 +62,20 @@
   "conditions": {
     "included": [
       {
-        "fr": "Séance photo et couverture selon la taille du groupe",
-        "en": "Photo shoot and coverage according to group size"
+        "fr": "Présence d’un photographe",
+        "en": "A photographer on hand"
+      },
+      {
+        "fr": "Prises de vues individuelles ou en groupe",
+        "en": "Individual or group shots"
+      },
+      {
+        "fr": "Sélection et traitement des photographies",
+        "en": "Selection and editing of the photos"
+      },
+      {
+        "fr": "Livraison des photos au format numérique",
+        "en": "Photos delivered in digital format"
       }
     ],
     "excluded": [
