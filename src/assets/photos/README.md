@@ -82,8 +82,6 @@ Consigne commune : *Realistic documentary food photograph taken in Kribi, Camero
 | `illustrations/langouste.jpg` | langouste grillée ouverte, citron vert, plantain frit, sauce pimentée |
 | `illustrations/poisson-braise.jpg` | poisson entier braisé au charbon, plantain, oignons, sauce pimentée |
 | `illustrations/gambas.jpg` | gambas grillées à l'ail et au piment, citron vert |
-| `illustrations/crevettes.jpg` | crevettes sautées en sauce tomate pimentée, plantain |
-| `illustrations/crabe.jpg` | crabes en sauce tomate pimentée, plantain |
 | `illustrations/maban.jpg` | maban : poisson pimenté aux épices, en pot de terre sur feuille de bananier |
 | `illustrations/noix-de-coco.jpg` | noix de coco verte ouverte avec une paille |
 | `illustrations/grillades-de-plage.jpg` | barbecue sur le sable : brochettes de poisson et de viande, maïs |
@@ -211,11 +209,11 @@ Deux photos envoyées par Zobel le 2026-10-22, rangées dans `Elements/tri-par-a
 
 Supprimées car plus utilisées : `experiences/quad.jpg`, `experiences/jacuzzi-naturel-2.jpg`, `accommodation/chambre.jpg`, `accommodation/appartement.jpg` et les illustrations des hébergements, des gambas, du maban et du bateau de croisière.
 
-En attente : la photo du phare et du monument pour le Village Mayi, et une photo de balade à cheval.
+En attente : la photo du phare pour le Village Mayi (le monument est arrivé le 2026-11-29), et une photo de balade à cheval.
 
 Retours du 2026-11-29 : la photo principale du jet-ski devient les deux passagères sur le jet-ski bleu en action (`jet-ski-4.jpg`, déjà dans la galerie), choix de Zobel.
 
-Retours du 2026-11-29, suite : nouvelle photo de la Formule Premium, deux voyageuses en gilet de sauvetage à bord d'un bateau (`experiences/formule-premium.jpg`, envoyée par Zobel), à la place du bateau de pêche au gros. Cadrée sur les visages pour la carte (`focus` 50 % 45 %). L'ancienne photo reste utilisée par le bateau de croisière. Village Bagyeli : le visiteur accroupi auprès d'une habitante (`campement-bagyeli-3.jpg`, déjà dans la galerie) passe en photo principale, cadrée sur les visages (`focus` 50 % 35 %). Débarcadère de Mboa-Manga : + 3 photos envoyées par Zobel (`-2` pirogues dans l'anse, `-3` pêcheurs devant les hangars, `-4` étal du marché au poisson), après la photo principale, inchangée. Gambas : la photo est remplacée par des gambas grillées au citron sur une assiette noire, envoyée par Zobel (même fichier, `experiences/gambas.jpg`).
+Retours du 2026-11-29, suite : nouvelle photo de la Formule Premium, deux voyageuses en gilet de sauvetage à bord d'un bateau (`experiences/formule-premium.jpg`, envoyée par Zobel), à la place du bateau de pêche au gros. Cadrée sur les visages pour la carte (`focus` 50 % 45 %). L'ancienne photo reste utilisée par le bateau de croisière. Village Bagyeli : le visiteur accroupi auprès d'une habitante (`campement-bagyeli-3.jpg`, déjà dans la galerie) passe en photo principale, cadrée sur les visages (`focus` 50 % 35 %). Débarcadère de Mboa-Manga : + 3 photos envoyées par Zobel (`-2` pirogues dans l'anse, `-3` pêcheurs devant les hangars, `-4` étal du marché au poisson), après la photo principale, inchangée. Gambas : la photo est remplacée par des gambas grillées au citron sur une assiette noire, envoyée par Zobel (même fichier, `experiences/gambas.jpg`). Crevettes et crabe : les illustrations générées sont remplacées par des photos envoyées par Zobel (`experiences/crevettes.jpg`, `experiences/crabe.jpg`), sans l'étiquette « Photo illustrative » ; les anciennes illustrations sont supprimées. Village Mayi : + le monument (`village-mayi-3.jpg`).
 
 ## Véhicules TKS® (feature 006)
 
