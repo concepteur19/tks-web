@@ -1,0 +1,82 @@
+---
+/**
+ * Photo de présentation dans un cadre fixe (galerie, cartes, formules). Une photo verticale sans
+ * cadrage choisi s'affiche entière, sur un fond flou tiré d'elle-même, au lieu d'être agrandie et
+ * recadrée (retours du 2026-10-27, étendus aux cartes le 2026-11-29). Même fichier, même jeu
+ * d'images : le fond flou ne coûte aucun téléchargement de plus.
+ */
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+
+interface Props {
+  src: ImageMetadata;
+  alt: string;
+  /** Point gardé visible au recadrage, « X% Y% ». Choisi : la photo est recadrée, jamais réduite. */
+  focus?: string | undefined;
+  widths: number[];
+  sizes: string;
+  quality: number;
+  loading?: 'eager' | 'lazy';
+  fetchpriority?: 'high' | 'auto';
+  /** Taille et position du cadre, qui crée son propre contexte d'empilement. */
+  class?: string;
+  /** Classes de la photo nette (effet de survol). */
+  imageClass?: string;
+  /** Nom de transition de la photo nette, partagé entre une carte et sa fiche (009). */
+  transitionName?: string | undefined;
+}
+
+const {
+  src,
+  alt,
+  focus,
+  widths,
+  sizes,
+  quality,
+  loading = 'lazy',
+  fetchpriority = 'auto',
+  class: frameClass,
+  imageClass,
+  transitionName,
+} = Astro.props;
+const contained = !focus && src.height > src.width;
+const style =
+  [
+    transitionName ? `view-transition-name: ${transitionName}` : '',
+    focus ? `object-position: ${focus}` : '',
+  ]
+    .filter(Boolean)
+    .join('; ') || undefined;
+---
+
+<span class:list={['isolate block overflow-hidden', frameClass]}>
+  <Image
+    src={src}
+    alt={alt}
+    widths={widths}
+    quality={quality}
+    sizes={sizes}
+    loading={loading}
+    fetchpriority={fetchpriority}
+    class:list={[
+      'absolute inset-0 z-1 h-full w-full',
+      contained ? 'object-contain' : 'object-cover',
+      imageClass,
+    ]}
+    style={style}
+    data-contained={contained ? '' : undefined}
+  />
+  {contained && (
+    <Image
+      src={src}
+      alt=""
+      aria-hidden="true"
+      widths={widths}
+      quality={quality}
+      sizes={sizes}
+      loading={loading}
+      class="absolute inset-0 z-0 h-full w-full scale-110 object-cover blur-xl brightness-75"
+      data-backdrop
+    />
+  )}
+</span>

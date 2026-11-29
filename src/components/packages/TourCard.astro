@@ -4,7 +4,6 @@
  * départ par personne ou sur devis, minimum, dégressivité, note de calcul, personnalisation.
  */
 import type { CollectionEntry } from 'astro:content';
-import { Image } from 'astro:assets';
 import { minimumParticipants } from '../../features/catalog/minimumParticipants.ts';
 import { cardPrice } from '../../features/estimation/cardPrice.ts';
 import LineCustomizer from '../../features/selection/LineCustomizer.tsx';
@@ -14,6 +13,7 @@ import type { Locale } from '../../i18n/types.ts';
 import { env } from '../../lib/env.ts';
 import { getPageCatalog } from '../../lib/pageCatalog.ts';
 import { buildWhatsAppUrl } from '../../lib/seo.ts';
+import CoverImage from '../CoverImage.astro';
 import IllustrativeTag from '../experiences/IllustrativeTag.astro';
 import Price from '../Price.astro';
 import { imageTag } from '../../lib/imageTag.ts';
@@ -21,9 +21,12 @@ import { imageTag } from '../../lib/imageTag.ts';
 interface Props {
   tour: CollectionEntry<'services'>;
   locale: Locale;
+  /** Niveau du titre : 4 dans une sous-catégorie, sous son propre titre de niveau 3. */
+  headingLevel?: 3 | 4;
 }
 
-const { tour, locale } = Astro.props;
+const { tour, locale, headingLevel = 3 } = Astro.props;
+const Heading = `h${headingLevel}` as const;
 const { data } = tour;
 const title = localize(data.title, locale);
 const image = data.images?.[0];
@@ -52,24 +55,24 @@ const tourPath = `${getRoutePath('packages', locale)}/${tour.id}`;
       tabindex="-1"
       aria-hidden="true"
     >
-      <Image
+      <CoverImage
         src={image.src}
-        style={image.focus ? `object-position: ${image.focus}` : undefined}
         alt={localize(image.alt, locale)}
+        focus={image.focus}
         widths={[400, 720]}
         quality={70}
         sizes="(min-width: 64rem) 33vw, 100vw"
-        class="absolute inset-0 h-full w-full object-cover"
+        class="absolute inset-0"
       />
       {imageTag(image, locale) && <IllustrativeTag label={imageTag(image, locale)!} />}
     </a>
   )}
   <div class="flex flex-1 flex-col gap-3 p-5">
-    <h3 class="font-display text-xl font-bold text-fg">
+    <Heading class="font-display text-xl font-bold text-fg">
       <a href={tourPath} class="hover:underline" data-testid="tour-link">
         {title}
       </a>
-    </h3>
+    </Heading>
     <ol class="space-y-1.5 text-sm text-fg">
       {data.steps?.map((step, index) => (
         <li class="flex items-baseline gap-2">
@@ -103,7 +106,8 @@ const tourPath = `${getRoutePath('packages', locale)}/${tour.id}`;
           {t(locale, 'price.degressive')}
         </p>
       )}
-      {data.pricing?.kind !== 'quote' && (
+      {/* « Prix de départ » : seulement pour un prix « à partir de », pas un tarif fixe validé. */}
+      {data.pricing?.kind === 'from' && (
         <p class="mt-1 text-xs text-fg-muted">{t(locale, 'packages.tours.note')}</p>
       )}
     </div>

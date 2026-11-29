@@ -517,6 +517,14 @@ describe('hébergements, parcours et formules (005)', () => {
     expect(messages({ ...kayak, serviceIds: ['quad', 'kayak'] }).join()).toContain(
       'serviceIds n’est permis que pour une formule',
     );
+    expect(messages({ ...kayak, tourGroup: 'culture-decouverte' }).join()).toContain(
+      'tourGroup n’est permis que pour un parcours',
+    );
+  });
+
+  it('range un parcours dans une sous-catégorie connue, facultative (2026-11-29)', () => {
+    expect(messages({ ...tour, tourGroup: 'culture-decouverte' })).toEqual([]);
+    expect(messages({ ...tour, tourGroup: 'gastronomie' }).length).toBeGreaterThan(0);
   });
 
   it('exige deux étapes et deux prestations au moins, et un type connu', () => {

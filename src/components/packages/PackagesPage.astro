@@ -5,6 +5,7 @@
  */
 import { Image } from 'astro:assets';
 import banner from '../../assets/photos/sections/lobe-en-pirogue.jpg';
+import { TOUR_GROUPS } from '../../content/schemas.ts';
 import { t } from '../../i18n/t.ts';
 import type { Locale } from '../../i18n/types.ts';
 import BaseLayout from '../../layouts/BaseLayout.astro';
@@ -22,6 +23,12 @@ interface Props {
 const { locale } = Astro.props;
 const [tours, packs] = await Promise.all([getTours(), getPackages()]);
 const groupsHref = buildWhatsAppUrl(env.whatsappNumber, t(locale, 'whatsapp.genericMessage'));
+// Les parcours d'une sous-catégorie (« Culture & Découverte ») suivent la liste, sous leur titre.
+const listedTours = tours.filter((tour) => !tour.data.tourGroup);
+const tourGroups = TOUR_GROUPS.map((group) => ({
+  group,
+  tours: tours.filter((tour) => tour.data.tourGroup === group),
+})).filter(({ tours: grouped }) => grouped.length > 0);
 ---
 
 <BaseLayout
@@ -62,12 +69,37 @@ const groupsHref = buildWhatsAppUrl(env.whatsappNumber, t(locale, 'whatsapp.gene
       {t(locale, 'packages.tours.title')}
     </h2>
     <ul data-reveal-group class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-      {tours.map((tour) => (
+      {listedTours.map((tour) => (
         <li class="flex">
           <TourCard tour={tour} locale={locale} />
         </li>
       ))}
     </ul>
+    {tourGroups.map(({ group, tours: grouped }) => (
+      <section
+        id={group}
+        class="mt-10 scroll-mt-(--size-header) lg:scroll-mt-(--size-header-desktop)"
+        data-section="tour-group"
+      >
+        <h3 class="font-display text-xl font-extrabold text-fg lg:text-2xl">
+          {t(locale, `packages.group.${group}.title`)}
+        </h3>
+        <div class="mt-2 flex max-w-prose flex-col gap-2 text-fg-muted">
+          {t(locale, `packages.group.${group}.intro`)
+            .split('\n\n')
+            .map((paragraph) => (
+              <p>{paragraph}</p>
+            ))}
+        </div>
+        <ul data-reveal-group class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {grouped.map((tour) => (
+            <li class="flex">
+              <TourCard tour={tour} locale={locale} headingLevel={4} />
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
   </section>
 
   <section

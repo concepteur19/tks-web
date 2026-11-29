@@ -9,6 +9,10 @@ const TOURS = [
   ['kribi-et-ebodje', 'Une journée complète'],
   ['kribi-authentique', 'Une demi-journée ou une journée complète'],
   ['au-fil-de-l-eau', null],
+  // Culture & Découverte (2026-11-29) : tarif fixe par personne, sans durée.
+  ['kribi-terre-d-histoire', null],
+  ['au-coeur-des-traditions', null],
+  ['l-ame-des-pecheurs', null],
 ] as const;
 
 test('chaque carte de la page Formules mène à sa fiche, en français et en anglais', async ({
@@ -20,7 +24,7 @@ test('chaque carte de la page Formules mène à sa fiche, en français et en ang
   ] as const) {
     await page.goto(list);
     const links = page.getByTestId('tour-link');
-    await expect(links).toHaveCount(6 * 2);
+    await expect(links).toHaveCount(TOURS.length * 2);
     for (const [id] of TOURS) {
       await expect(page.locator(`[data-testid="tour-link"][href="${prefix}${id}"]`)).toHaveCount(2);
     }
@@ -33,7 +37,7 @@ for (const [id, duration] of TOURS) {
     await expect(page.locator('h1')).not.toBeEmpty();
     await expect(page.getByTestId('tour-steps').locator('li')).not.toHaveCount(0);
     const text = plain(await page.locator('main').textContent());
-    expect(text).toMatch(/À partir de .* FCFA \/ personne|Sur devis/);
+    expect(text).toMatch(/\d FCFA \/ personne|Sur devis/);
     expect(text).toContain(
       'Prix indicatif, sous réserve de disponibilité et de confirmation par KIBREEZE.',
     );

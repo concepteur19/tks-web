@@ -17,6 +17,10 @@ export const SECTIONS = ['experience', 'hebergement', 'parcours', 'formule', 'mo
 
 export const ACCOMMODATION_TYPES = ['chambre', 'studio', 'appartement', 'villa'] as const;
 
+/** Sous-catégories de parcours, chacune sous son titre sur la page Formules (2026-11-29). */
+export const TOUR_GROUPS = ['culture-decouverte'] as const;
+export type TourGroup = (typeof TOUR_GROUPS)[number];
+
 export const PRICE_UNITS = [
   'per_person',
   'per_group',
@@ -249,6 +253,8 @@ export function serviceSchema<Src extends z.ZodTypeAny>(src: Src) {
         )
         .min(2, 'au moins deux étapes')
         .optional(),
+      /** Parcours rangé dans une sous-catégorie (« Culture & Découverte ») plutôt que dans la liste. */
+      tourGroup: z.enum(TOUR_GROUPS).optional(),
       /**
        * Formule (005) : prestations du catalogue qu'elle contient. Une entrée peut être un
        * groupe de prestations au choix (« kayak, jet-ski ou quad », retours du 2026-10-27).
@@ -278,6 +284,7 @@ export function serviceSchema<Src extends z.ZodTypeAny>(src: Src) {
       const sectionFields = [
         ['accommodationType', 'hebergement', 'un hébergement'],
         ['steps', 'parcours', 'un parcours'],
+        ['tourGroup', 'parcours', 'un parcours', { optional: true }],
         ['serviceIds', 'formule', 'une formule'],
         ['models', 'mobilite', 'la mobilité', { optional: true }],
       ] as const;

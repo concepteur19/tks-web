@@ -1,6 +1,5 @@
 ---
 /** Carte de la page Expériences (FR-010) : photo, nom, description, prix, badges, lien vers la fiche. */
-import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
 import { minimumParticipants } from '../../features/catalog/minimumParticipants.ts';
 import { cardPrice } from '../../features/estimation/cardPrice.ts';
@@ -10,6 +9,7 @@ import type { Locale } from '../../i18n/types.ts';
 import QuickAdd from '../../features/selection/QuickAdd.tsx';
 import { getPageCatalog } from '../../lib/pageCatalog.ts';
 import Price from '../Price.astro';
+import CoverImage from '../CoverImage.astro';
 import IllustrativeTag from './IllustrativeTag.astro';
 import { imageTag } from '../../lib/imageTag.ts';
 
@@ -35,18 +35,20 @@ const islandCatalog = await getPageCatalog();
 >
   <div class="relative aspect-16/9 w-full overflow-hidden bg-bg-muted">
     {image && (
-      <Image
+      <CoverImage
         src={image.src}
         alt={
           imageTag(image, locale)
             ? `${localize(image.alt, locale)} (${imageTag(image, locale)})`
             : localize(image.alt, locale)
         }
+        focus={image.focus}
         widths={[400, 720]}
         quality={70}
         sizes="(min-width: 64rem) 33vw, 100vw"
-        class="media-zoom absolute inset-0 h-full w-full object-cover"
-        style={`view-transition-name: exp-${service.id}${image.focus ? `; object-position: ${image.focus}` : ''}`}
+        class="absolute inset-0"
+        imageClass="media-zoom"
+        transitionName={`exp-${service.id}`}
       />
     )}
     {image && imageTag(image, locale) && <IllustrativeTag label={imageTag(image, locale)!} />}

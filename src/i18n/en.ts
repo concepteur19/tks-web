@@ -109,6 +109,9 @@ export const en = {
     'Guided tours and activity packages in Kribi, ready-made and adjustable with Kibreeze.',
   'packages.bannerAlt': 'A dugout canoe on the Lobé, between forest and reflections',
   'packages.tours.title': 'Guided tours',
+  'packages.group.culture-decouverte.title': 'Culture & Discovery',
+  'packages.group.culture-decouverte.intro':
+    'Kribi is more than its beaches. It is also a history, traditions and communities well worth discovering.\n\nThese three experiences invite you to explore different sides of its identity.\n\nAnother way to travel: taking the time to understand the land and the people who bring it to life.',
   'packages.tours.note':
     'Starting price per person: it depends on the group, the stops and the season.',
   'packages.customise': 'Customise this tour',
