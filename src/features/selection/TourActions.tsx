@@ -9,10 +9,11 @@ import type { Locale } from '../../i18n/types.ts';
 import { buildWhatsAppUrl } from '../../lib/whatsapp.ts';
 import { buildTourRequestMessage } from '../whatsapp/buildTourRequestMessage.ts';
 import { useAddedFlash } from './feedback.tsx';
+import { useEarlyClick, useMounted, useSelection } from './hydration.tsx';
 import type { IslandService } from './islandCatalog.ts';
 import QuantityStepper from './QuantityStepper.tsx';
 import { defaultLine, quantityRuleOf } from './selection.ts';
-import { $selection, add } from './store.ts';
+import { add } from './store.ts';
 
 type Props = {
   service: IslandService;
@@ -33,12 +34,18 @@ export default function TourActions({
   whatsappNumber,
   kind = 'tour',
 }: Props) {
-  const line = defaultLine(service, $selection.get().stay.travelers);
-  const persons = quantityRuleOf(service).dimensions.find(
+  const mounted = useMounted();
+  // Départ : voyageurs du séjour, appliqués après la reprise du HTML du serveur (hydration.tsx).
+  const line = defaultLine(service, useSelection(mounted).stay.travelers);
+  const persons = quantityRuleOf(service, line.tierId).dimensions.find(
     (dimension) => dimension.kind === 'persons',
   );
-  const [count, setCount] = useState(line.quantities[0] ?? persons?.default ?? 2);
+  const [chosen, setCount] = useState<number | null>(null);
+  const count = chosen ?? line.quantities[0] ?? persons?.default ?? 2;
   const [flashing, notify] = useAddedFlash();
+  const early = useEarlyClick(mounted, () =>
+    notify(add({ ...line, quantities: persons ? [count] : [] })),
+  );
   const label = t(locale, 'detail.dimension.persons');
   const href = buildWhatsAppUrl(
     whatsappNumber,
@@ -61,11 +68,11 @@ export default function TourActions({
       )}
       <div class="flex flex-wrap items-center gap-3">
         <button
+          {...early}
           type="button"
           class="press bg-brand text-brand-contrast inline-flex min-h-12 items-center justify-center rounded-md px-5 font-semibold"
           aria-label={`${t(locale, 'stay.add')} : ${title}`}
           data-guide="add"
-          onClick={() => notify(add({ ...line, quantities: persons ? [count] : [] }))}
         >
           {flashing ? t(locale, 'stay.added') : t(locale, 'stay.add')}
         </button>

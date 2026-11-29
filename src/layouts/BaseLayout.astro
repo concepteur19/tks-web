@@ -9,6 +9,7 @@ import Footer from '../components/Footer.astro';
 import FirstVisitGuide from '../features/guide/FirstVisitGuide.tsx';
 import Toasts from '../features/selection/Toasts.tsx';
 import { CATALOG_ELEMENT_ID } from '../features/selection/store.ts';
+import { EARLY_CLICK_SCRIPT } from '../features/selection/hydration.tsx';
 import { getPageCatalog } from '../lib/pageCatalog.ts';
 import WhatsAppButton from '../components/WhatsAppButton.astro';
 import { getRoutePath, type RouteKey } from '../i18n/routes.ts';
@@ -94,6 +95,8 @@ const ogImageUrl = new URL(share.src, `${env.siteUrl}/`).toString();
       type="font/woff2"
       crossorigin
     />
+    <!-- Clic sur un bouton d'ajout avant que son îlot soit prêt : noté, puis rejoué. -->
+    <script is:inline set:html={EARLY_CLICK_SCRIPT}></script>
     <title>{pageTitle}</title>
     <meta name="description" content={seo.description} />
     <link rel="canonical" href={seo.canonical} />

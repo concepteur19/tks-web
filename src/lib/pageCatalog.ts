@@ -41,8 +41,9 @@ async function build(): Promise<IslandService[]> {
       thumbnails[service.id] = image.src;
     }
   }
-  // Adresse d'une ligne de séjour : la fiche d'une expérience, la carte d'un palier, d'un parcours,
-  // d'une formule ou d'une prestation de mobilité sur sa page (005 et 006, contracts/content.md).
+  // Adresse d'une ligne de séjour : la fiche d'une expérience, d'un parcours ou d'une formule, la
+  // carte d'un palier ou d'une prestation de mobilité sur sa page (005 et 006, contracts/content.md).
+  // Chaque formule et chaque pack a sa fiche depuis le 2026-11-29.
   const sectionOf = new Map(withCards.map((service) => [service.id, service.data.section]));
   const hrefs = (id: string) =>
     Object.fromEntries(
@@ -51,13 +52,11 @@ async function build(): Promise<IslandService[]> {
         const href =
           section === 'hebergement'
             ? `${getRoutePath('accommodation', locale)}#${id}`
-            : section === 'parcours'
+            : section === 'parcours' || section === 'formule'
               ? `${getRoutePath('packages', locale)}/${id}`
-              : section === 'formule'
-                ? `${getRoutePath('packages', locale)}#${id}`
-                : section === 'mobilite'
-                  ? `${getRoutePath('mobility', locale)}#${id}`
-                  : `${getRoutePath('experiences', locale)}/${id}`;
+              : section === 'mobilite'
+                ? `${getRoutePath('mobility', locale)}#${id}`
+                : `${getRoutePath('experiences', locale)}/${id}`;
         return [locale, href];
       }),
     ) as Record<Locale, string>;

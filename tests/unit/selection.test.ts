@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   addLine,
   clampQuantities,
+  clampTravelers,
   clearSelection,
   defaultLine,
   emptySelection,
@@ -217,6 +218,17 @@ describe('dates et voyageurs', () => {
     });
     expect(setStay(sel, { travelers: 2.5 }, NOW).stay).toEqual({});
     expect(setStay(sel, { travelers: 4 }, NOW).stay).toEqual({ travelers: 4 });
+  });
+
+  it('ramène un nombre de voyageurs saisi de 1 à 50, au lieu de l’effacer', () => {
+    expect(clampTravelers('3')).toBe(3);
+    expect(clampTravelers('60')).toBe(50);
+    expect(clampTravelers('0')).toBe(1);
+    expect(clampTravelers('-2')).toBe(1);
+    expect(clampTravelers('2.5')).toBe(3);
+    expect(clampTravelers('')).toBeUndefined();
+    expect(clampTravelers('  ')).toBeUndefined();
+    expect(clampTravelers('abc')).toBeUndefined();
   });
 
   it('accepte arrivée et départ au format AAAA-MM-JJ, départ jamais avant l’arrivée (010)', () => {

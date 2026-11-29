@@ -164,6 +164,33 @@ describe('page Mon séjour', () => {
     fireEvent.transitionEnd(line);
     expect($selection.get().items).toEqual([]);
   });
+
+  it('une ligne retirée puis rajoutée (autre onglet, retour arrière) réapparaît dépliée', async () => {
+    add({ serviceId: 'quad', quantities: [1], optionIds: [] });
+    add({ serviceId: 'feu-de-plage', quantities: [], optionIds: [] });
+    page();
+    fireEvent.click(screen.getByRole('button', { name: 'Retirer Quad de mon séjour' }));
+    fireEvent.transitionEnd(screen.getAllByTestId('stay-line')[0]!);
+    await act(() => {
+      add({ serviceId: 'quad', quantities: [1], optionIds: [] });
+    });
+    const quad = screen.getAllByTestId('stay-line')[1]!;
+    expect(quad.textContent).toContain('Quad');
+    expect(quad.hasAttribute('data-leaving')).toBe(false);
+    expect(quad.style.opacity).toBe('1');
+  });
+
+  it('vider puis rajouter : la page repasse de l’état vide aux lignes', async () => {
+    add({ serviceId: 'quad', quantities: [1], optionIds: [] });
+    page();
+    fireEvent.click(screen.getByRole('button', { name: 'Retirer Quad de mon séjour' }));
+    fireEvent.transitionEnd(screen.getByTestId('stay-line'));
+    expect(screen.getByTestId('stay-empty')).toBeTruthy();
+    await act(() => {
+      add({ serviceId: 'quad', quantities: [1], optionIds: [] });
+    });
+    expect(screen.getByTestId('stay-line').style.opacity).toBe('1');
+  });
 });
 
 describe('ajout rapide pleine largeur (005)', () => {
@@ -382,6 +409,23 @@ describe('voyageurs et libellé des personnes (010)', () => {
       optionIds: [],
     });
     expect(screen.getByText('4 personnes × 2 sessions')).toBeTruthy();
+  });
+
+  it('Mon séjour : 60 voyageurs deviennent 50, au lieu d’effacer le champ', () => {
+    add({ serviceId: 'chutes-de-la-lobe', quantities: [2], optionIds: [] });
+    render(
+      <StayPage
+        locale="fr"
+        whatsappNumber="237697135388"
+        eurToXaf={655.957}
+        experiencesHref="/experiences"
+        emptyImage={{ src: '/vide.webp', width: 560, height: 560 }}
+      />,
+    );
+    const field = screen.getByLabelText<HTMLInputElement>('Voyageurs');
+    fireEvent.change(field, { target: { value: '60' } });
+    expect($selection.get().stay.travelers).toBe(50);
+    expect(field.value).toBe('50');
   });
 });
 

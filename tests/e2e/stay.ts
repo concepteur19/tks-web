@@ -54,8 +54,23 @@ export async function waitForIslands(page: Page): Promise<void> {
   await expect(page.locator('astro-island[ssr]:not([client="visible"])')).toHaveCount(0);
 }
 
-/** Fait apparaître un îlot client:visible et attend son hydratation. */
+/**
+ * Fait apparaître un îlot client:visible et attend son hydratation. Dans un carrousel aimanté
+ * (`snap-mandatory`, carte alignée à gauche), centrer le bouton comme le fait Playwright laisse le
+ * navigateur aimanter la carte voisine, et le clic poursuit le bouton sans fin : la carte est donc
+ * amenée par son bord aimanté, sans animation.
+ */
 export async function reveal(island: Locator): Promise<void> {
+  await island.evaluate((element) => {
+    let item: Element = element;
+    for (let node: Element | null = element; node; node = node.parentElement) {
+      if (getComputedStyle(node).scrollSnapAlign !== 'none') {
+        item = node;
+        break;
+      }
+    }
+    item.scrollIntoView({ block: 'center', inline: 'start', behavior: 'instant' });
+  });
   await island.scrollIntoViewIfNeeded();
   await expect(island.locator('xpath=ancestor::astro-island[1]')).not.toHaveAttribute('ssr', /.*/);
 }

@@ -8,6 +8,7 @@ import { formatXaf } from '../estimation/formatPrice.ts';
 import { localize, t } from '../../i18n/t.ts';
 import type { Locale } from '../../i18n/types.ts';
 import { $draft } from './draft.ts';
+import { useMounted, useSelection } from './hydration.tsx';
 import { $selection } from './store.ts';
 import QuantityStepper from './QuantityStepper.tsx';
 import type { IslandService } from './islandCatalog.ts';
@@ -29,11 +30,14 @@ export default function ExperienceConfigurator({
 }: Props) {
   const serviceId = service.id;
   const stored = useStore($draft);
-  // Rendu serveur et premier rendu : la ligne par défaut, sans attendre l'atome.
+  const mounted = useMounted();
+  const selection = useSelection(mounted);
+  // Premier rendu : la ligne par défaut du serveur, même si un autre îlot a déjà écrit `$draft`
+  // (hydration.tsx) ; la configuration partagée s'applique au rendu suivant.
   const draft =
-    stored?.serviceId === serviceId
+    mounted && stored?.serviceId === serviceId
       ? stored
-      : defaultLine(service, $selection.get().stay.travelers);
+      : defaultLine(service, selection.stay.travelers);
 
   useEffect(() => {
     if ($draft.get()?.serviceId !== serviceId)
