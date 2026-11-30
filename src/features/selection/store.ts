@@ -103,7 +103,11 @@ export function hydrate(source?: Catalog, now = new Date()): Catalog {
   ensureMounted();
   // Une seule relecture par page : la relire à chaque rendu d'îlot provoquerait une boucle.
   if (hydrated && !source) return catalog;
-  catalog = source ?? readPageCatalog();
+  const read = source ?? readPageCatalog();
+  // Catalogue absent ou illisible : rien n'est retiré du séjour enregistré, le prochain appel
+  // relit la page. Le traiter comme vide retirait toutes les lignes (2026-11-30).
+  if (read.size === 0) return read;
+  catalog = read;
   hydrated = true;
   const { selection, purged } = parseSelection($selection.get(), catalog, now);
   $selection.set(selection);
