@@ -95,6 +95,9 @@ const ogImageUrl = new URL(share.src, `${env.siteUrl}/`).toString();
       type="font/woff2"
       crossorigin
     />
+    <!-- Catalogue des îlots, dans l'en-tête : un îlot peut démarrer avant la fin du HTML (scripts en
+         cache, réseau lent) et doit déjà le trouver, sinon il viderait le séjour (2026-11-30). -->
+    <script type="application/json" id={CATALOG_ELEMENT_ID} set:html={pageCatalog}></script>
     <!-- Clic sur un bouton d'ajout avant que son îlot soit prêt : noté, puis rejoué. -->
     <script is:inline set:html={EARLY_CLICK_SCRIPT}></script>
     <title>{pageTitle}</title>
@@ -139,7 +142,6 @@ const ogImageUrl = new URL(share.src, `${env.siteUrl}/`).toString();
     <script>
       import '../scripts/reveal.ts';
     </script>
-    <script type="application/json" id={CATALOG_ELEMENT_ID} set:html={pageCatalog}></script>
     {floatingWhatsApp && <WhatsAppButton locale={locale} />}
   </body>
 </html>

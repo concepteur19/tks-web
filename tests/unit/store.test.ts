@@ -139,6 +139,24 @@ describe('store de la sélection', () => {
     expect(store.hydrate()).toBe(store.getCatalog());
   });
 
+  it('sans catalogue lisible dans la page, ne retire rien du séjour et relit la page ensuite', async () => {
+    const storage = new MemoryStorage();
+    const first = await loadStore(storage);
+    first.hydrate(CATALOG);
+    first.add({ serviceId: 'quad', quantities: [1], optionIds: [] });
+    const store = await loadStore(storage);
+    let text: string | null = null;
+    vi.stubGlobal('document', {
+      getElementById: () => (text === null ? null : { textContent: text }),
+    });
+    expect(store.getCatalog().size).toBe(0);
+    expect(store.$selection.get().items).toHaveLength(1);
+    expect(store.$lastEvent.get()).toBeNull();
+    text = JSON.stringify(SERVICES);
+    expect(store.add({ serviceId: 'quad', quantities: [1], optionIds: [] }).type).toBe('merged');
+    expect(store.$selection.get().items).toHaveLength(1);
+  });
+
   it('décode une valeur stockée illisible en sélection vide', async () => {
     const storage = new MemoryStorage();
     storage.setItem('kibreeze.selection.v1', '{illisible');

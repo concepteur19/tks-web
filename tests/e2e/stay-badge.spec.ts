@@ -28,6 +28,26 @@ for (const [label, width, container] of [
   });
 }
 
+test('le catalogue des îlots est dans l’en-tête, lu avant tout îlot', async ({ page }) => {
+  // Scripts en cache et réseau lent : un îlot peut démarrer avant la fin du HTML. Un catalogue
+  // en bas de page n'était pas encore lu, et le séjour enregistré était vidé (2026-11-30).
+  for (const path of ['/', '/formules', '/experiences/jet-ski', '/sejour']) {
+    await page.goto(path);
+    const order = await page.evaluate(() => {
+      const catalog = document.head.querySelector('#kibreeze-catalog');
+      const island = document.querySelector('astro-island');
+      return {
+        inHead: catalog !== null,
+        beforeIslands:
+          catalog !== null &&
+          island !== null &&
+          (catalog.compareDocumentPosition(island) & Node.DOCUMENT_POSITION_FOLLOWING) !== 0,
+      };
+    });
+    expect(order, path).toEqual({ inHead: true, beforeIslands: true });
+  }
+});
+
 test('l’apparition du compteur ne décale pas la mise en page', async ({
   page,
   context,
